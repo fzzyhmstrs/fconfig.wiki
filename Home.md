@@ -1,4 +1,4 @@
-Welcome Mod Dev! Lets get your shiny Fzzy Config system up and running. Every guide in this wiki will cover two basic cases: Minimal Effort and Above and Beyond. Feel free to take whatever route suits your needs!
+Welcome Mod Dev! Lets get your shiny Fzzy Config system up and running. Every guide in this wiki will cover two basic cases: _Minimal Effort_ and _Above and Beyond_. Feel free to take whatever route suits your needs!
 
 ## Starting Fresh
 Creating a mod, and using Fzzy Config from the get go? Thank you for choosing Fzzy Config! Take a trip to the New Configs guide for the step-by-step proceses.
