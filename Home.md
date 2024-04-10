@@ -11,4 +11,11 @@ Making the leap from another config lib to this one? Welcome aboard! Check out t
 [Existing Configs](existing_configs.md)
 
 ## Documentation
-Check out the projects API documentation **here**.
+Check out the projects API documentation for detailed overviews of all classes, methods, and so on.
+
+**here**.
+
+## Further Help
+Stuck? Drop a line in my Discord server and I will help you out.
+
+[![Join the Discord](https://i.imgur.com/iXATO6K.png)](https://discord.gg/zDbaYmUba2)
