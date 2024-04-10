@@ -1,5 +1,39 @@
 Welcome Mod Dev! Lets get your Fzzy Config system up and running. Guides in this wiki will cover two basic cases: _Minimal Effort_ and _Above and Beyond_. Feel free to take whatever route suits your needs!
 
+## Depending on Fzzy Config
+Add the following to your build script to depend on Fzzy Config:
+
+#### Repositories section
+```
+// Kotlin
+maven {
+    name = "Modrinth"
+    url = uri("https://api.modrinth.com/maven")
+    content {
+        includeGroup("maven.modrinth")
+    }
+}
+
+// java
+maven {
+    name = "Modrinth"
+    url = "https://api.modrinth.com/maven"
+    content {
+        includeGroup "maven.modrinth"
+    }
+}
+```
+
+#### Dependencies section:
+```
+// kotlin
+val fzzyConfigVersion: String by project //define this in your gradle.properties file
+modImplementation("maven.modrinth:fzzy-config:$fzzyConfigVersion")
+
+// java
+modImplementation "maven.modrinth:fzzy-config:${project.fzzyConfigVersion}"
+```
+
 ## Starting Fresh
 Creating a new mod and using Fzzy Config from the start? Thank you for choosing Fzzy Config! Take a trip to the New Configs guide for the step-by-step proceses.
 
