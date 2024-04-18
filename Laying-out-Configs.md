@@ -22,3 +22,18 @@ Fzzy Config makes organizing and partitioning your config settings very easy. Si
 Similar settings should be grouped into configs together. A common user expectation is that configs are grouped by in-game 'elements'.
 * One config per registry type: Items config, Blocks config, Enchantments config, etc.
 * One config per major gameplay element: Crafting config, Loot config, Client settings, etc.
+
+Like single config layouts, items within a config class should be organized in a meaningful manner.
+
+## 2. Sub-Config Organization
+Large configs benefit from being broken up into sub-configs, if separate config classes aren't suitable. Fzzy Config supports sub-configs in two primary ways. Both methods involve the creation of subconfig classes that are instantiated inside and called from the parent config.
+
+### Sections
+Subconfig classes can be extended from [`ConfigSection`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.config/-config-section). Subconfigs made this way will open a new, separate config screen of their own on top of the parent config screen.
+* _Sections are recommended for large sections of a parent config that belong together, where separating them into individual configs completely might be laborious._
+* _For example, if you have an `ItemsConfig`, you may have a `Swords` section, an `Axes` section, and so on._
+
+### Objects
+[[Validation]] is its own topic, but for the sake of this article, FzzyConfig supports arbitrary Simple Objects (POJO/plain old java objects, POKO/plain old koktlin objects) with its validation engine. Validated Objects (called [`ValidatedAny`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.validation.misc/-validated-any) internally) will open a 'popup' window where the user can make selections similarly to a config screen.
+* _Objects are recommended where you need small, repeating blocks of particular settings that the user may want to copy and paste between settings_
+* _For example, if you have an `EntityConfig, you may have an object per entity that defines common settings like health, damage, movement speed, and so on.
