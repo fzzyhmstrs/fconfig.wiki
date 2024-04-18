@@ -10,11 +10,6 @@ Making the leap from another config lib to this one? Welcome aboard! Check out t
 
 [[Existing Configs]]
 
-## Documentation
-Check out the projects API documentation for detailed overviews of all classes, methods, and so on.
-
-[Documentation](https://fzzyhmstrs.github.io/fconfig/)
-
 ## Depending on Fzzy Config
 Add the following to your build script to depend on Fzzy Config:
 
@@ -48,6 +43,11 @@ modImplementation("maven.modrinth:fzzy-config:$fzzyConfigVersion")
 // java
 modImplementation "maven.modrinth:fzzy-config:${project.fzzyConfigVersion}"
 ```
+
+## Documentation
+Check out the projects API documentation for detailed overviews of all classes, methods, and so on.
+
+[![Documentation](https://github.com/fzzyhmstrs/fconfig/blob/master/docs/images/docs_banner.png)](https://fzzyhmstrs.github.io/fconfig/)
 
 ## Further Help
 Stuck? Drop a line in my Discord server and I will help you out.
