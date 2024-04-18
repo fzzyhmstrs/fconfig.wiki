@@ -6,7 +6,7 @@ Creating a new mod and using Fzzy Config from the start? Thank you for choosing 
 [[New Configs]]
 
 ## Switching from Another Lib
-Making the leap from another config lib to this one? Welcome aboard! Check out the Existing Configs guide for the steps you'll need to take to integrate your existing system into Fzzy Configs.
+Making the leap from another config lib to this one? Welcome aboard! Check out the Existing Configs guide for the steps you'll need to integrate your existing system into Fzzy Configs.
 
 [[Existing Configs]]
 
