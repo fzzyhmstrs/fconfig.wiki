@@ -13,7 +13,7 @@ Making the leap from another config lib to this one? Welcome aboard! Check out t
 ## Documentation
 Check out the projects API documentation for detailed overviews of all classes, methods, and so on.
 
-**here**.
+[Documentation](https://fzzyhmstrs.github.io/fconfig/).
 
 ## Depending on Fzzy Config
 Add the following to your build script to depend on Fzzy Config:
