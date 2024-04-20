@@ -14,7 +14,7 @@ Making the leap from another config lib to this one? Welcome aboard! Check out t
 Add the following to your build script to depend on Fzzy Config:
 
 #### Repositories section
-```
+``` Kotlin
 // kotlin
 maven {
     name = "Modrinth"
@@ -23,7 +23,8 @@ maven {
         includeGroup("maven.modrinth")
     }
 }
-
+```
+``` java
 // java
 maven {
     name = "Modrinth"
@@ -35,14 +36,17 @@ maven {
 ```
 
 #### Dependencies section:
-```
+``` kotlin
 // kotlin
 val fzzyConfigVersion: String by project //define this in your gradle.properties file
 modImplementation("maven.modrinth:fzzy-config:$fzzyConfigVersion")
-
+```
+``` java
 // java
 modImplementation "maven.modrinth:fzzy-config:${project.fzzyConfigVersion}"
 ```
+
+**NOTE: `include` or similar jar-in-jar mechanisms is not allowed in the terms of the [TDL-M license](https://github.com/fzzyhmstrs/Timefall-Development-Licence-Modified) that Fzzy Config is released under**
 
 ## Documentation
 Check out the projects API documentation for detailed overviews of all classes, methods, and so on.
