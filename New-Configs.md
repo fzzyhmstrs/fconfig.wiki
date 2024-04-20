@@ -51,7 +51,7 @@ internal class MyConfig: Config(Identifier(MOD_ID,"my_config")) {
 // java
 public class MyConfig extends Config {
 
-    public MyConfig(){
+    public MyConfig() {
         super(new Identifier(MOD_ID,"my_config"));
     }
 
@@ -86,12 +86,82 @@ Configs are accessed via an `INSTANCE` pattern. Access in this manner, with the 
     2. `CLIENT` - Will only have GUI functionality, no syncing to/from servers.
     3. `SERVER` - No GUI, only auto-syncing between servers and clients (Not Recommended, the only way to edit these configs is directly the .toml).
 
+``` kotlin
+// kotlin
+object Configs {
+    //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
+    var myConfig = ConfigApi.registerAndLoadConfig({ MyConfig() })
+
+    //adding the registerType, you can register a config as client-only. No syncing will occur. Useful for client-only mods.
+    var myClientOnlyConfig = ConfigApi.registerAndLoadConfig({ MyConfig() }, RegisterType.CLIENT)
+
+    //adding the registerType, you can register a config as sync-only. Their won't be any client-side GUI functionality, so the config will only be editable from the file itself, but it will auto-sync with clients.
+    var mySyncedOnlyConfig = ConfigApi.registerAndLoadConfig({ MyConfig() }, RegisterType.SERVER)
+
+    //Init function would be called in ModInitializer or some other entrypoint. Not strictly necessary if loading on-reference is ok.
+    fun init() {}
+}
+```
+
+``` java
+// java
+class Configs {
+    //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
+    public static MyConfig myConfig = ConfigApi.registerAndLoadConfig(() -> new MyConfig());
+
+    //adding the registerType, you can register a config as client-only. No syncing will occur. Useful for client-only mods.
+    public static MyConfig myClientOnlyConfig = ConfigApi.registerAndLoadConfig(() -> MyConfig(), RegisterType.CLIENT);
+
+    //adding the registerType, you can register a config as sync-only. Their won't be any client-side GUI functionality, so the config will only be editable from the file itself, but it will auto-sync with clients.
+    public static MyConfig mySyncedOnlyConfig = ConfigApi.registerAndLoadConfig(() -> MyConfig(), RegisterType.SERVER);
+
+    //Init function would be called in ModInitializer or some other entrypoint. Not strictly necessary if loading on-reference is ok.
+    public static void init() {}
+}
+```
+
 ## 4. Polish
 Your basic config is complete! But the features are only just beginning. Read on to take your config to the next level! Or don't. Fzzy Config will work for you either way :).
 
-#### Validation
+### Validation
 Already mentioned in step 2, Fzzy Config comes with a powerful suite of validation tools. Among many other features, these tools:
 * Validate inputs (surprising, I know)
 * Correct improper inputs
 * Provide input restrictions
 * Suggest inputs to users
+
+Learn more about validation opportunities at [[Validation]].
+
+### Annotations
+Fzzy Config has a variety of annotations that provide secondary functions a config author might have need of:
+* Version Control
+* Annotation-based validation for primitives
+* Comments
+* Server config permission control
+* Various flags; client only, restart-triggering, and more.
+
+Annotations are covered in detail at [[Annotations]].
+
+### Translation
+Most aspects of a config are automatically translatable. You don't _have_ to translate anything, but it's strongly recommended. If you don't, Fzzy Config will do it's bast to generate human-readable names from the class and field names of the configs themselves.
+
+Translations are covered in detail at [[Translation]].
+
+## Integration into your Mod
+You've got a shiny, polished up config! How do you use it? There are two basic answers, both very easy!
+1. Simply call the fields as you normally would.
+2. `ValidatedField` instances are suppliers. Simply add `.get()` to the end.
+
+``` kotlin 
+// kotlin
+val myConfigDouble = Configs.myConfig.bareDouble //plain fields are just plain fields. access them like normal!
+
+val myConfigSectionValidated = Configs.myConfig.mySection.sectionBoolean.get() //defined validation wraps your values in a Supplier. 
+```
+
+``` java
+// java 
+double myConfigDouble = Configs.myConfig.bareDouble; //plain fields are just plain fields. access them like normal!
+
+boolean myConfigSectionValidated = Configs.myConfig.mySection.sectionBoolean.get(); //defined validation wraps your values in a Supplier. 
+```
