@@ -73,3 +73,76 @@ public int myNonSyncedField = 5
 ```
 
 ## Version
+`@Version` marks a config class with a version integer. This can be used for simple record-keeping, of course, or used to handle potentially breaking updates in a meaningful manner. The version is marked at the top of the .toml file (0 by default) and the serialized version is compared against an annotated version integer, if any. If a mismatch is detected, the configs `update()` method is called for mismatch handling.
+``` kotlin
+// kotlin
+@Version(1)
+class MyConfig: Config(Identifier("my_id")){
+    ...
+    override fun update(deserializedVersion: Int){
+        if (deserializedVersion < 1) {
+            //do stuff to fix potential issues.
+        }
+    }
+    ...
+}
+```
+``` java
+// java
+@Version(version = 1)
+public class MyConfig extends Config{
+    //constructor goes here
+    ...
+    @Override
+    public void update(int deserializedVersion){
+        if (deserializedVersion < 1) {
+            //do stuff to fix potential issues.
+        }
+    }
+    ...
+}
+```
+
+## RequiresRestart
+`@RequiresRestart` indicates that a marked field will need the client and/or server restarted in order for changes to take effect. If the user makes a change that requires a restart, they will be prompted in the chat menu, and a server log message will be printed. If a client joins to a server and the client finds that there are `@RequiresRestart` fields that don't match to the servers incoming config synchronization, they will be disconnected and prompted to either restart or go back to the main menu.
+``` kotlin
+// kotlin
+@RequiresRestart
+var myItemDurability = 250 // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
+```
+``` java
+// java
+@RequiresRestart
+public int myItemDurability = 250; // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
+```
+The screen show to clients if they joined with un-synced configs with differences that require a restart. Configs have been synced by this time, so when they restart and rejoin, the screen will not appear again.
+
+![image](https://github.com/fzzyhmstrs/fconfig/assets/72876796/e3c43b81-b78b-440a-bb88-a682a19d27ea)
+
+## ConvertFrom
+`@ConvertFrom` provides the deserializer with the path and file name to a pre-existing config file from an old config library. The deserializer will do its best to scrape still-relevant data from the old file, and then discard it.
+
+Supported file types:
+* `.toml`
+* `.json`
+* `.json5`
+* `.jsonc`
+
+The below examples will read an old file `./minecraft/config/example/config.json` and attempt to scrape as much relevant data from it as possible by converting it to TOML first and then using that converted file as input to the deserializer.
+``` kotlin
+// kotlin
+@ConvertFrom("config.json","example")
+class ConfigImpl: Config(Identifier("example","config")) {
+    //config stuff go here
+}
+```
+``` java
+// java
+@ConvertFrom(fileName = "config.json", folder = "example")
+public class ConfigImpl extends Config {
+    public ConfigImpl {
+        super(new Identifier("example","config"));
+    }
+    //config stuff go here
+}
+```
