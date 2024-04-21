@@ -58,3 +58,18 @@ public class MyConfig extends Config{
     ...
 }
 ```
+
+## NonSync
+`@NonSync` excludes a field from server-client synchronization, and by extension removes and permission requirements (as the setting can't affect the server anyways). This is primarily useful for client-only settings. Before using this annotation, consider if you can have an entire client-sided config separate from any synced configs. See [New Configs - Config Registration](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#3-config-registration) for details.
+``` kotlin
+// java
+@NonSync
+var myNonSyncedField = 5
+```
+``` java
+// java
+@NonSync
+public int myNonSyncedField = 5
+```
+
+## Version
