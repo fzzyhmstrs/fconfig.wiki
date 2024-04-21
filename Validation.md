@@ -166,7 +166,7 @@ public ValidatedEnum<MyEnum> validatedEnum = new ValidatedEnum(MyEnum.A);
 Enums can implement a special interface `EnumTranslatable`. See [[Translation]] for details.
 
 ## Math Expression
-Fzzy Config has a built-in math engine called `Expression`. See the [[Expression]] article for more details.
+Fzzy Config has a built-in math engine called `Expression`. See the [[Expressions]] article for more details.
 
 ## Color
 Fzzy Config has a built-in Color system with full validation support and conversion to and from RGB, RGB integers, hex strings, and more. See the [[Colors]] article for more details.
