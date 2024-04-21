@@ -109,7 +109,7 @@ class BoisConfig: Config(Identifier(MOD_ID,"bois_config")) {
     // If there are common clusters of settings you want to use in many places, such as mob stats,
     // you can use ValidatedAny to implement arrangements of settings from one common source
 
-    class BoiStats(hp: Double, dmg: Double, spd: Double) { // a Config Section. Self-serializable, and will add a "layer" to the GUI.
+    class BoiStats(hp: Double, dmg: Double, spd: Double): Walkable { // a Config Section. Self-serializable, and will add a "layer" to the GUI.
 
         constructor(): this(20.0,5.0,0.3) // empty constructor for serialization and validation
 
@@ -126,7 +126,7 @@ class BoisConfig: Config(Identifier(MOD_ID,"bois_config")) {
 
     var regularBoi = ValidatedAny(BoiStats())
 
-    // you don't need to use ValidatedAny! FzzyConfig knows to wrap objects with one internally
+    // you don't need to use ValidatedAny! FzzyConfig knows to wrap objects with one internally if they implement Walkable
     var plainBoi = BoiStats()
 }
 ```
@@ -148,7 +148,7 @@ public class BoisConfig extends Config {
             this(20.0,5.0,0.3);
         }
 
-        public BoiStats(double hp, double dmg, double spd){
+        public BoiStats(double hp, double dmg, double spd) implements Walkable{
             this.health = hp;
             this.damage = dmg;
             this.speed = spd;
@@ -167,7 +167,7 @@ public class BoisConfig extends Config {
 
     public ValidatedAny<BoiStats> regularBoi = new ValidatedAny(new BoiStats());
 
-    // you don't need to use ValidatedAny! FzzyConfig knows to wrap objects with one internally
+    // you don't need to use ValidatedAny! FzzyConfig knows to wrap objects with one internally if they implement Walkable
     public BoiStats plainBoi = new BoiStats();
 }
 ```
