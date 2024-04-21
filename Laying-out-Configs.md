@@ -109,7 +109,7 @@ class BoisConfig: Config(Identifier(MOD_ID,"bois_config")) {
     // If there are common clusters of settings you want to use in many places, such as mob stats,
     // you can use ValidatedAny to implement arrangements of settings from one common source
 
-    class BoiStats(hp: Double, dmg: Double, spd: Double): Walkable { // a Config Section. Self-serializable, and will add a "layer" to the GUI.
+    class BoiStats(hp: Double, dmg: Double, spd: Double): Walkable { //this doesn't have to implement Walkable, but it enables automatic validation
 
         constructor(): this(20.0,5.0,0.3) // empty constructor for serialization and validation
 
@@ -142,13 +142,13 @@ public class BoisConfig extends Config {
     // If there are common clusters of settings you want to use in many places, such as mob stats,
     // you can use ValidatedAny to implement arrangements of settings from one common source
 
-    class BoiStats { // a Config Section. Self-serializable, and will add a "layer" to the GUI.
+    class BoiStats implements Walkable { //this doesn't have to implement Walkable, but it enables automatic validation
 
-        public BoiStats(){
+        public BoiStats() {
             this(20.0,5.0,0.3);
         }
 
-        public BoiStats(double hp, double dmg, double spd) implements Walkable{
+        public BoiStats(double hp, double dmg, double spd) {
             this.health = hp;
             this.damage = dmg;
             this.speed = spd;
