@@ -9,3 +9,22 @@ ModMenu asks for its config screen on mod initialization. If your mod doesn't re
   ]
 }
 ```
+
+## Arbitrary Object Settings Null
+If you use `ValidatedAny` to wrap your object, you don't need to do anything further, but if you just add a "plain" object instance to your config, that object needs to implement `Walkable`
+``` kotlin
+// kotlin
+var myObject = ValidatedAny(MyObject())
+class MyObject{ ... } //can be a plain object
+
+var myObject2 = MyObject2()
+class MyObject2: Walkable{ ... } //implements walkable
+```
+``` java
+// java
+public MyObject myObject = new ValidatedAny(new MyObject());
+public class MyObject{ ... } //can be a plain object
+
+public MyObject2 myObject2 = new MyObject2();
+public class MyObject2 implements Walkable{ ... } //implements walkable
+```
