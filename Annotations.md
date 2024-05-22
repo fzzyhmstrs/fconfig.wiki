@@ -12,6 +12,7 @@ Augment the functionality of your configs with these annotations. The currently 
 * `@Version` - Sets the version of a config class, used for version-managed updates
 * `@RequiresRestart` - Fields marked with this will prompt a user restart after syncing
 * `@ConvertFrom` - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
+* `@IgnoreVisibility` - Classes marked with this annotation can have fields/properties with lower visibility than public
 
 ## ClientModifiable
 `@ClientModifiable` is for use on **synced** settings. It marks that any user, regardless of permission or operator status, can edit the setting and push updates to the server and other clients. **Use this annotation with caution!**
@@ -144,5 +145,28 @@ public class ConfigImpl extends Config {
         super(new Identifier("example","config"));
     }
     //config stuff go here
+}
+```
+
+## IgnoreVisibility
+`@IgnoreVisiblity` tells the serializer that it should not ignore non-public fields. It will attempt to access widen private, protected, etc. fields and properties while performing de/serialization. This is useful if you want to make a config in a typical Java style, with private fields that have getters and setters as needed.
+``` kotlin
+// kotlin
+@IgnoreVisibility
+class ConfigImpl: Config(Identifier("example","config")) {
+    
+    private val myPrivateProperty = 0
+
+}
+```
+``` java
+// java
+@IgnoreVisibility
+public class ConfigImpl extends Config {
+    public ConfigImpl {
+        super(new Identifier("example","config"));
+    }
+
+    private int myPrivateField = 0;
 }
 ```
