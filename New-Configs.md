@@ -17,9 +17,10 @@ Before you get into the nitty gritty of your Config implementation, determine a 
 With your layout in mind, create some config classes and fill them with the settings you need. Configs extend the base class `config`.
 1. Extend [`Config`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.config/-config/index), provide an Identifier, and any custom folder(s) as needed.
 2. Fill in your empty class with settings. Settings have the following considerations:
-    1. fields/properties need to be **non-final**, **non-static**, and **public**
+    1. fields/properties need to be **non-final**, **non-static**, and **public***
     2. check out [[Validation]] for more powerful setting configuration and choice-restriction options.
 
+_\* If you use the `IgnoreVisibility` annotation, you can set the visibility less than public (private, protected, etc)._
 ``` kotlin
 // kotlin
 internal class MyConfig: Config(Identifier(MOD_ID,"my_config")) {
