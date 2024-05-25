@@ -53,9 +53,7 @@ Check out the projects API documentation for detailed overviews of all classes, 
 
 <a href="https://fzzyhmstrs.github.io/fconfig/" title="Documentation Link"> <img src="https://github.com/fzzyhmstrs/fconfig/blob/master/docs/images/docs_banner.png" alt="documentation button"/> </a>
 
-[![Documentation Button](https://github.com/fzzyhmstrs/fconfig/blob/master/docs/images/docs_banner.png "link to documentation")](https://fzzyhmstrs.github.io/fconfig/)
-
 ## Further Help
 Stuck? Drop a line in my Discord server and I will help you out.
 
-[![Join the Discord](https://i.imgur.com/iXATO6K.png)](https://discord.gg/zDbaYmUba2)
+<a href="https://discord.gg/zDbaYmUba2" title="Discord Link"> <img src="https://i.imgur.com/iXATO6K.png" alt="Join the Discord Button"/> </a>
