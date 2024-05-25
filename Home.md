@@ -51,7 +51,7 @@ modImplementation "maven.modrinth:fzzy-config:${project.fzzyConfigVersion}"
 ## Documentation
 Check out the projects API documentation for detailed overviews of all classes, methods, and so on.
 
-[![Documentation](https://github.com/fzzyhmstrs/fconfig/blob/master/docs/images/docs_banner.png)](https://fzzyhmstrs.github.io/fconfig/)
+[![Documentation Button](https://github.com/fzzyhmstrs/fconfig/blob/master/docs/images/docs_banner.png "link to documentation")](https://fzzyhmstrs.github.io/fconfig/)
 
 ## Further Help
 Stuck? Drop a line in my Discord server and I will help you out.
