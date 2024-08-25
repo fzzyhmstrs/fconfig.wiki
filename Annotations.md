@@ -150,6 +150,8 @@ public class ConfigImpl extends Config {
 
 ## IgnoreVisibility
 `@IgnoreVisiblity` tells the serializer that it should not ignore non-public fields. It will attempt to access widen private, protected, etc. fields and properties while performing de/serialization. This is useful if you want to make a config in a typical Java style, with private fields that have getters and setters as needed.
+
+NOTE: this can also be used on a `ConfigSection`, or a class wrapped by a `ValidatedAny`, to enable the class type to be less-than-public.
 ``` kotlin
 // kotlin
 @IgnoreVisibility
@@ -157,6 +159,12 @@ class ConfigImpl: Config(Identifier("example","config")) {
     
     private val myPrivateProperty = 0
 
+    @IgnoreVisibility
+    private class SecretBit {...}
+
+    // this ValidatedAny will work, thanks to the IgnoreVisibility on the SecretBit class. Otherwise the class would have to be public.
+    // note that the IgnoreVisiblity of the SecretBit is not responsible for the mySecretBit visibiltity; that is handled by the ConfigImpl annotation
+    private val mySecretBit = ValidatedAny(SecretBit())
 }
 ```
 ``` java
@@ -168,5 +176,12 @@ public class ConfigImpl extends Config {
     }
 
     private int myPrivateField = 0;
+
+    @IgnoreVisibility
+    private static class SecretBit {...}
+
+    // this ValidatedAny will work, thanks to the IgnoreVisibility on the SecretBit class. Otherwise the class would have to be public.
+    // note that the IgnoreVisiblity of the SecretBit is not responsible for the mySecretBit visibiltity; that is handled by the ConfigImpl annotation
+    private ValidatedAny<SecretBit> mySecretBit = new ValidatedAny(new SecretBit());
 }
 ```
