@@ -10,7 +10,8 @@ Augment the functionality of your configs with these annotations. The currently 
 * `@WithPerms` - Defines the permission level needed for clients to edit server settings marked with this
 * `@NonSync` - Defines a field as client-only. Editable regardless of perms, and won't sync to/from servers
 * `@Version` - Sets the version of a config class, used for version-managed updates
-* `@RequiresRestart` - Fields marked with this will prompt a user restart after syncing
+* `@RequiresRestart` - (Deprecated as of 0.4.0) Fields or classes marked with this will prompt a user restart after syncing
+* `@RequiresAction` - (As of 0.4.0) This will note that the user will need to take a particular action if they change the affected setting. Applies to fields and classes.
 * `@ConvertFrom` - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
 * `@IgnoreVisibility` - Classes marked with this annotation can have fields/properties with lower visibility than public
 
@@ -104,8 +105,10 @@ public class MyConfig extends Config{
 }
 ```
 
-## RequiresRestart
-`@RequiresRestart` indicates that a marked field will need the client and/or server restarted in order for changes to take effect. If the user makes a change that requires a restart, they will be prompted in the chat menu, and a server log message will be printed. If a client joins to a server and the client finds that there are `@RequiresRestart` fields that don't match to the servers incoming config synchronization, they will be disconnected and prompted to either restart or go back to the main menu.
+## ~~RequiresRestart~~
+Deprecated as of 0.4.0. Use `@RequiresAction` instead (see below)
+
+`@RequiresRestart` indicates that a marked field (or every field within a marked class) will need the client and/or server restarted in order for changes to take effect. If the user makes a change that requires a restart, they will be prompted in the chat menu, and a server log message will be printed. If a client joins to a server and the client finds that there are `@RequiresRestart` fields that don't match to the servers incoming config synchronization, they will be disconnected and prompted to either restart or go back to the main menu.
 ``` kotlin
 // kotlin
 @RequiresRestart
@@ -119,6 +122,28 @@ public int myItemDurability = 250; // something like item durability would requi
 The screen show to clients if they joined with un-synced configs with differences that require a restart. Configs have been synced by this time, so when they restart and rejoin, the screen will not appear again.
 
 ![image](https://github.com/fzzyhmstrs/fconfig/assets/72876796/e3c43b81-b78b-440a-bb88-a682a19d27ea)
+
+## RequiresAction
+`@RequiresAction` indicates that the user will need to take a certain action if a marked field (or any field in a marked class) is changed, in order for the change to take full effect. The actions available are prioritized based on their Enum ordinal, so you can annotate a class with a certain action, but upgrade particular settings with a separate annotation of higher priority.
+
+The available actions, from highest to lowest priority
+1. `RESTART`: Same action as `@RequiresRestart`. Will prompt the user after a change that a restart is needed, and will stop clients joining a server with a RESTART change, prompting that they restart their client after the sync to apply the changes.
+2. `RELOG`: Prompts the user that they need to disconnect and reconnect to their current world or server for changes to take effect.
+3. `RELOAD_BOTH`: Prompts the user that both datapacks and assets need to be reloaded.
+4. `RELOAD_DATA`: Prompts the user that datapacks need to be reloaded.
+5. `RELOAD_RESOURCES`: Prompts the user that resource packs need to be reloaded.
+
+``` kotlin
+// kotlin
+@RequiresAction(Action.RESTART)
+var myItemDurability = 250 // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
+```
+``` java
+// java
+@RequiresRestart
+public int myItemDurability = 250; // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
+```
+The screen show to clients if they joined with un-synced configs with differences that require a restart. Configs have been synced by this time, so when they restart and rejoin, the screen will not appear again.
 
 ## ConvertFrom
 `@ConvertFrom` provides the deserializer with the path and file name to a pre-existing config file from an old config library. The deserializer will do its best to scrape still-relevant data from the old file, and then discard it.
