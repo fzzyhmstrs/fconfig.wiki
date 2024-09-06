@@ -11,15 +11,15 @@ The following pieces and parts automatically support these pairs:
 * Config classes
 * Config sections
 
-So almost every piece of your config will automatically support translation and tooltips! If there is something in your that isn't getting captured, simply implement `Translatable` on that escapee.
+So almost every piece of your config will automatically support translation and tooltips! If there is something in your config that isn't getting captured, simply implement `Translatable` on that escapee.
 
 ## Fallbacks
 If not provided with fallbacks, Fzzy Config will do it's best to provide stand-ins where possible.
 * Fields will use the Capitalized and split-by-word version of the field name: `myValidatedField` to `My Validated Field`
 * Sections will similarly fall back to the field the section is stored in.
 * Configs will fall back to their simple Class name split by words: `ItemsConfig` to `Items Config`
-* Descriptions are blank by default, to prevent cluttered meaningless tooltips
-* If a field is annotated with `@Comment` or `@TomlComment`, it will be used as the description if no translation is found
+* Descriptions are blank by default, to prevent meaningless tooltips
+* If a field is annotated with `@Comment` or `@TomlComment`, it will be used as the tooltip description if no translation is found
 
 ## Example
 ``` kotlin
@@ -41,7 +41,7 @@ val fieldLang = """
 ## EnumTranslatable
 Enums can implement a special sub-interface of Translatable, [EnumTranslatable](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.util/-enum-translatable/index.html). This interface provides default methods for creating translations of each enum constant.
 
-**NOTE: this translates the enum constants themselves. The field holding the enum gets it's own translation following the rules above**
+**NOTE: this translates the enum constants themselves. The field holding the enum gets its own translation following the rules above**
 
 ### Prefix
 The primary method to override in EnumTranslatable is `prefix()`. Per the documentation, enum translations are in the form `<prefix>.CONSTANT` and `<prefix>.CONSTANT.desc`.
@@ -55,6 +55,7 @@ enum class TestEnum: EnumTranslatable {
     GAMMA,
     DELTA,
     EPSILON;
+
     override fun prefix(): String {
         return "fzzy_config.test_enum"
     }
