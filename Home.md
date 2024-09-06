@@ -24,8 +24,8 @@ maven {
     }
 }
 ```
-``` java
-// java
+``` groovy
+// groovy
 maven {
     name = "Modrinth"
     url = "https://api.modrinth.com/maven"
