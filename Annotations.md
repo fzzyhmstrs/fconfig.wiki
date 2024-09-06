@@ -220,14 +220,14 @@ NOTE: this can also be used on a `ConfigSection`, or a class wrapped by a `Valid
 @IgnoreVisibility
 class ConfigImpl: Config(Identifier.of("example", "config")) {
     
-    private val myPrivateProperty = 0
+    private var myPrivateProperty = 0
 
     @IgnoreVisibility
     private class SecretBit {...}
 
     // this ValidatedAny will work, thanks to the IgnoreVisibility on the SecretBit class. Otherwise the class would have to be public.
     // note that the IgnoreVisiblity of the SecretBit is not responsible for the mySecretBit visibiltity; that is handled by the ConfigImpl annotation
-    private val mySecretBit = ValidatedAny(SecretBit())
+    private var mySecretBit = ValidatedAny(SecretBit())
 }
 ```
 ``` java
