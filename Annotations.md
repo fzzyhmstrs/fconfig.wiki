@@ -15,6 +15,7 @@ Augment the functionality of your configs with these annotations. The currently 
 * [`@RequiresAction`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresaction-) - (As of 0.4.0) This will note that the user will need to take a particular action if they change the affected setting. Applies to fields and classes.
 * [`@ConvertFrom`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#convertfrom-) - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
 * [`@IgnoreVisibility`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#ignorevisibility-) - Classes marked with this annotation can have fields/properties with lower visibility than public
+* [Toml Annotations](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#toml-annotations-) - A series of annotations for decorating and modifying config .toml files directly.
 
 ## ClientModifiable [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@ClientModifiable` is for use on **synced** settings. It marks that any user, regardless of permission or operator status, can edit the setting and push updates to the server and other clients. **Use this annotation with caution!**
@@ -247,3 +248,16 @@ public class ConfigImpl extends Config {
     private ValidatedAny<SecretBit> mySecretBit = new ValidatedAny(new SecretBit());
 }
 ```
+
+## Toml Annotations [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
+TomlKt, the library that Fzzy Config's serializer is built off of, provides a series of annotations for decorating the .toml output files.
+* `@Comment` / `@TomlComment` - Adds a comment to the output file. Also, if no description translation is provided, Fzzy Config will use this comment in the in-game tooltip.
+* `@Inline` / `@TomlInline` - Forces the annotated list or map to be single-line in the output file.
+* `@BlockArray` / `@TomlBlockArray` - Modifies the encoding process of corresponding array-like property, either to force array of table to be encoded as block array, or to change how many items should be encoded per line
+* `@MultilineString` / `@TomlMultilineString` - Marks that the string property is multiline
+* `@LiteralString` / `@TomlLiteralString` - Marks the annotated string property as a literal in the output file. This means it will have single quotes `'C:\Users\<User>\.m2\repositories'` and escaping won't be performed by the parser.
+* `@Integer` / `@TomlInteger` - Defines the visual format of a integer-like numeric property (byte, short, int, long). 
+  * Base.Bin - binary `0b11010100`
+  * Base.Oct - octal `0o81244`
+  * Base.Dec - standard decimal form.
+  * Base.Hex - hexidecimel `0xFF342B6A`
