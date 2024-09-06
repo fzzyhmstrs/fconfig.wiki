@@ -12,19 +12,19 @@ The core of a color setting. It validates instances of `ColorHolder`, which supp
 
 //example validated color. defined with standard integer RGBA color components [0-225]
 //this example has transparency enabled. To allow only opaque colors, use the RGB overload or input Int.MIN_VALUE
-val validatedColor = ValidatedColor(255, 128, 0, 255)
+var validatedColor = ValidatedColor(255, 128, 0, 255)
 
 //this validated color allows opaque colors only
-val validatedColorOpaque = ValidatedColor(0, 128, 255)
+var validatedColorOpaque = ValidatedColor(0, 128, 255)
 
 //this validated color allows opaque colors only
-val validatedColorSimple = ValidatedColor()
+var validatedColorSimple = ValidatedColor()
 
 //Validated color built from a java Color. This color will not allow transparency
-val validatedColorColor = ValidatedColor(Color(1f,0.5f,0f),false)
+var validatedColorColor = ValidatedColor(Color(1f,0.5f,0f),false)
 
 //kotlin extension function. validated color built from a hex string, with transparency enabled.
-val validatedColorString = "D6FF00AA".validatedColor(true)
+var validatedColorString = "D6FF00AA".validatedColor(true)
 
 ```
 
@@ -69,7 +69,7 @@ String colorHex = myColor.hexString() //"FF8000"
 
 To update a `ValidatedColor` with new values requires passing a new ColorHolder into it. The general process for this is described below in `MutableColor`
 
-Get the holder via `ValidatedColor#get()`
+Get the holder via `ValidatedColor.get()`
 
 ## MutableColor
 `MutableColor`, as the name implies, are mutable ARGB color representations. They are used to mutate a ValidatedColor via `ColorHolders`.
@@ -80,6 +80,7 @@ To update a `ValidatedColor` internally, the following process can be followed. 
 ``` kotlin
 // kotlin
 var myColor = ValidatedColor(255, 128, 0, 255)
+...
 val holder = myColor.get() // the old holder, rgb 255, 128, 0
 val mutable = holder.mutable() //create a MutableColor instance
 mutable.updateRGB(0, 128, 255) //mutate!
@@ -88,6 +89,7 @@ myColor.accept(mutable.createHolder()) //ValidatedFields are consumers of their 
 ``` java
 // java
 ValidatedColor myColor = new ValidatedColor(255, 128, 0, 255);
+...
 ColorHolder holder = myColor.get(); // the old holder, rgb 255, 128, 0
 MutableColor mutable = holder.mutable(); //create a MutableColor instance
 mutable.updateRGB(0, 128, 255); //mutate!
