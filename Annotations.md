@@ -6,15 +6,15 @@ Annotations in Fzzy Config are split into two broad categories; Toml Annotations
 
 ## Config Annotations
 Augment the functionality of your configs with these annotations. The currently available list of annotations is:
-* [`@ClientModifiable`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#clientmodifiable) - Fields marked with this will be editable by clients regardless of permission level
-* [`@WithPerms`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withperms) - Defines the permission level needed for clients to edit server settings marked with this
-* [`@WithCustomPerms` and `@AdminLevel`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withcustomperms-and-adminlevel) - Defines permission levels in a LuckPerms/Forge Permissions API style, with string-based "nodes"; optionally falling back to vanilla permission level.
-* [`@NonSync`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#nonsync) - Defines a field as client-only. Editable regardless of perms, and won't sync to/from servers
-* [`@Version`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#version) - Sets the version of a config class, used for version-managed updates
-* [`@RequiresRestart`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresrestart) - (Deprecated as of 0.4.0) Fields or classes marked with this will prompt a user restart after syncing
-* [`@RequiresAction`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresaction) - (As of 0.4.0) This will note that the user will need to take a particular action if they change the affected setting. Applies to fields and classes.
-* [`@ConvertFrom`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#convertfrom) - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
-* [`@IgnoreVisibility`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#ignorevisibility) - Classes marked with this annotation can have fields/properties with lower visibility than public
+* [`@ClientModifiable`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#clientmodifiable-) - Fields marked with this will be editable by clients regardless of permission level
+* [`@WithPerms`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withperms-) - Defines the permission level needed for clients to edit server settings marked with this
+* [`@WithCustomPerms` and `@AdminLevel`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withcustomperms-and-adminlevel-) - Defines permission levels in a LuckPerms/Forge Permissions API style, with string-based "nodes"; optionally falling back to vanilla permission level.
+* [`@NonSync`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#nonsync-) - Defines a field as client-only. Editable regardless of perms, and won't sync to/from servers
+* [`@Version`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#version-) - Sets the version of a config class, used for version-managed updates
+* [`@RequiresRestart`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresrestart-) - (Deprecated as of 0.4.0) Fields or classes marked with this will prompt a user restart after syncing
+* [`@RequiresAction`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresaction-) - (As of 0.4.0) This will note that the user will need to take a particular action if they change the affected setting. Applies to fields and classes.
+* [`@ConvertFrom`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#convertfrom-) - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
+* [`@IgnoreVisibility`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#ignorevisibility-) - Classes marked with this annotation can have fields/properties with lower visibility than public
 
 ## ClientModifiable [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@ClientModifiable` is for use on **synced** settings. It marks that any user, regardless of permission or operator status, can edit the setting and push updates to the server and other clients. **Use this annotation with caution!**
