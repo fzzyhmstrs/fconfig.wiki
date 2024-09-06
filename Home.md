@@ -15,7 +15,7 @@ Add the following to your build script to depend on Fzzy Config:
 
 #### Repositories section
 ``` Kotlin
-// kotlin
+// build.gradle.kts
 maven {
     name = "Modrinth"
     url = uri("https://api.modrinth.com/maven")
@@ -25,7 +25,7 @@ maven {
 }
 ```
 ``` groovy
-// groovy
+// build.gradle
 maven {
     name = "Modrinth"
     url = "https://api.modrinth.com/maven"
