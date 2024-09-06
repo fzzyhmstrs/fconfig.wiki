@@ -8,7 +8,7 @@ Every read, write, and update is checked for errors and problems are either auto
 Below is a (potentially non-exhaustive) list of types that Fzzy Config has validation tools for.
 * [Int / Long / Short / Byte / Double / Float](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#numbers-)
 * [Boolean](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#booleans-)
-* [Lists](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
+* [Lists / Sets / Maps](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
 * [Sets](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
 * [Maps](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
 * [Enums](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#enums-)
@@ -18,6 +18,7 @@ Below is a (potentially non-exhaustive) list of types that Fzzy Config has valid
 * [TagKey](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#tagkey-)
 * [Ingredient](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#ingredient-)
 * [Arbitrary Objects](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#object-)
+* [Choices of Non-Enum types](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#choices-)
 
 ## Validation Concepts
 
@@ -109,17 +110,17 @@ Fzzy Config has validation tools for lists, maps, and sets. Each of these constr
 **NOTE: Validated collections implement their respective collection type (list, set, map), so can be used directly as such instead of having to `.get()` the wrapped map value.**
 
 ### Validation Conversion
-Any `ValidatedField` can be converted into a list implementation with it as backing validation using the `toList()` method
+Any `ValidatedField` can be converted into a list or set implementation with it as backing validation using the `toList()` and `toSet()` methods, respectively. In addition, collections can be converted to [ValidatedChoice](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#choices) using their `toChoices()` method
 ``` kotlin
 //kotlin
 //wraps the vararg valued provided with a blank validated field (identifiers in this case). validation with actual bounds and logic can of course be used too
-val listFromField = ValidatedIdentifier().toList(Identifier("stick"), Identifier("blaze_rod"))
+var listFromField = ValidatedIdentifier().toList(Identifier.of("stick"), Identifier.of("blaze_rod"))
 ```
 
 ``` java
 //java
 //wraps the vararg valued provided with a blank validated field (identifiers in this case). validation with actual bounds and logic can of course be used too
-public ValidatedList<Identifier> listFromField = new ValidatedIdentifier().toList(new Identifier("stick"), new Identifier("blaze_rod"));
+public ValidatedList<Identifier> listFromField = new ValidatedIdentifier().toList(Identifier.of("stick"), Identifier.of("blaze_rod"));
 ```
 
 ### Static Initializers
@@ -205,16 +206,16 @@ ValidatedIngredients are constructed from one of three constructors based on the
 ``` kotlin
 // kotlin
 // A validated Ingredient for a single item
-val validatedIngredientItem = ValidatedIngredient(Identifier.of("oak_log"))
+var validatedIngredientItem = ValidatedIngredient(Identifier.of("oak_log"))
 
 // A validated ingredient accepting a set of items
-val validatedIngredientList = ValidatedIngredient(setOf(Identifier.of("oak_log"), Identifier.of("dark_oak_log")))
+var validatedIngredientList = ValidatedIngredient(setOf(Identifier.of("oak_log"), Identifier.of("dark_oak_log")))
 
 // A validated ingredient utilizing a tag
-val validatedIngredientTag = ValidatedIngredient(ItemTags.LOGS_THAT_BURN)
+var validatedIngredientTag = ValidatedIngredient(ItemTags.LOGS_THAT_BURN)
 
 //get the ingredient from the holder for use in Materials etc
-val validatedIngredientIngredient: Ingredient = validatedIngredientItem.toIngredient()
+var validatedIngredientIngredient: Ingredient = validatedIngredientItem.toIngredient()
 ```
 
 ``` java
@@ -239,3 +240,41 @@ public Ingredient validatedIngredientIngredient = validatedIngredientItem.toIngr
 Arbitrary POJO/POKO (plain ol' objects) can be validated. Fzzy Config will automatically wrap any object that implements `Walkable`, or you can construct validation manually with `ValidatedAny`. The validation constructs a "mini-config" around the object; any validation or applicable fields included within the object will be validated just like a proper config. [[Annotations]] relevant to configs like `@IgnoreVisibility` work for these objects also.
 
 See examples of ValidatedAny at [Laying out Configs](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#objects)
+
+## Choices [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
+Create non-enum sets of choices (sets of integers, strings, and so on). Lists and sets can be automatically converted to choices with their `toChoices()` method. `ValidatedChoice` is validation of the type the choices are, so the `get()` and `apply()` methods will return the current choice in the relevant type, and take a new choice in that type as well.
+``` kotlin
+// kotlin
+// Defines a set of weights the user can choose from. Note the use of ValidatedSets toChoices()
+var validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(ValidatedChoice.WidgetType.CYCLING) //Validated choice has optional GUI and translation controls too.
+```
+``` java
+// java
+// Defines a set of weights the user can choose from. Note the use of ValidatedSets toChoices()
+public ValidatedChoice<Integer> validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(ValidatedChoice.WidgetType.CYCLING); //Validated choice has optional GUI and translation controls too.
+```
+
+### Translation Providers
+The type and values of choices provided may not be automatically [`Translatable`](https://github.com/fzzyhmstrs/fconfig/wiki/Translation), such as plain numbers or strings. If you still want to provide translations and tooltips for your choices, ValidatedChoice can accept a translationProvider and descriptionProvider; BiFunctions that convert the choice to display into a translated text and hovered tooltip instead.
+
+Using the weights example from above, we can build out some translations and descriptions for the weight options.
+
+Depending on the translation and descriptions provided, the choices might display like `"Ultra Rare", "Very Rare", "Rare", "Uncommon", "Common"` instead of `1, 2, 5, 10, 20`, with hovered tooltips that explain what each rarity value means (chance an item will appear, for example)
+``` kotlin
+// kotlin
+// now we build out a translation and description provider. 
+var validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(
+    ValidatedChoice.WidgetType.CYCLING,
+    ValidatedChoice.translate(),  //ValidatedChoice has a helper method that produces an automatic translated text based on a pre-defined key format.
+    ValidatedChoice.translate()   //see the documentation for details on the key format.
+)
+```
+``` java
+// java
+// Defines a set of weights the user can choose from. Note the use of ValidatedSets toChoices()
+public ValidatedChoice<Integer> validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(
+    ValidatedChoice.WidgetType.CYCLING,
+    ValidatedChoice.translate(),  //ValidatedChoice has a helper method that produces an automatic translated text based on a pre-defined key format.
+    ValidatedChoice.translate()   //see the documentation for details on the key format.
+); 
+```
