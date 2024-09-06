@@ -1,19 +1,19 @@
 Creating a brand new config system based on Fzzy Config? Lets get started! This guide will walk through the basic steps needed to get a powerful, expressive config up and running.
 
 ## Steps
-1. Development of Config layout
-2. Config class(es) creation
-3. Config Registration
-4. Polish
-5. Integration into the Mod
+1. [Development of Config layout](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#1-development-of-a-config-layout-)
+2. [Config class(es) creation](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#2-config-creation-)
+3. [Config Registration](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#3-config-registration-)
+4. [Polish](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#4-polish-)
+5. [Integration into the Mod](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#integration-into-your-mod-)
 
-## 1. Development of a Config Layout
+## 1. Development of a Config Layout [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#steps)
 Before you get into the nitty gritty of your Config implementation, determine a layout first. This layout will play a critical role in how the configs are laid out visually, the user experience of navigating your settings, and how you interact with the config internally.
 * _This step is so important to all future use of the config that I hesitate to say that there is a "quick and dirty" way to do it. Nevertheless, some mods only have need of a very simplistic config, so little thought needs to go into it._
 
 [[Laying out Configs]]
 
-## 2. Config Creation
+## 2. Config Creation [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#steps)
 With your layout in mind, create some config classes and fill them with the settings you need. Configs extend the base class `config`.
 1. Extend [`Config`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.config/-config/index), provide an Identifier, and any custom folder(s) as needed.
 2. Fill in your empty class with settings. Settings have the following considerations:
@@ -23,7 +23,7 @@ With your layout in mind, create some config classes and fill them with the sett
 _\* If you use the `IgnoreVisibility` annotation, you can set the visibility less than public (private, protected, etc)._
 ``` kotlin
 // kotlin
-internal class MyConfig: Config(Identifier(MOD_ID,"my_config")) {
+internal class MyConfig: Config(Identifier.of(MOD_ID,"my_config")) {
 
     var bareDouble = 5.0 // A double without validation. It will still have basic type-validation backing it internally.
 
@@ -33,14 +33,14 @@ internal class MyConfig: Config(Identifier(MOD_ID,"my_config")) {
 
     var mySection = MySection() // a section of the config with its own validated fields and other sections as applicable. This will appear in-game as a separate screen "layer" with a breadcrumb leading back to the parent screen.
 
-    internal class MySection: ConfigSection(){ // a Config Section. Self-serializable. Of course it doesn't have to be defined inside of it's parent class, but it may be convenient
+    internal class MySection: ConfigSection() { // a Config Section. Self-serializable. Of course it doesn't have to be defined inside of it's parent class, but it may be convenient
 
         var sectionBoolean = ValidatedBoolean(true) //booleans can have defined validation, but it's not really necessary
 
         var sectionMap = ValidatedIdentifierMap( //validation exists for common collections too, maps, lists, sets, and so on
             mapOf(), //empty default map
-            ValidatedIdentifier.ofTag(Registries.ITEM.getId(Items.IRON_AXE),ItemTags.AXES), // the keys in this map can only be from the AXES tag
-            ValidatedDouble(1.0,1.0,0.0) //map values are double restricted between 0.0 and 1.0
+            ValidatedIdentifier.ofTag(Registries.ITEM.getId(Items.IRON_AXE), ItemTags.AXES), // the keys in this map can only be from the AXES tag
+            ValidatedDouble(1.0, 1.0, 0.0) //map values are double restricted between 0.0 and 1.0
         )
     }
 }
@@ -53,7 +53,7 @@ internal class MyConfig: Config(Identifier(MOD_ID,"my_config")) {
 public class MyConfig extends Config {
 
     public MyConfig() {
-        super(new Identifier(MOD_ID,"my_config"));
+        super(Identifier.of(MOD_ID,"my_config"));
     }
 
     public double bareDouble = 5.0; // A double without validation. It will still have basic type-validation backing it internally.
@@ -65,7 +65,7 @@ public class MyConfig extends Config {
     public MySection mySection = new MySection(); // a section of the config with its own validated fields and other sections as applicable. This will appear in-game as a separate screen "layer" with a breadcrumb leading back to the parent screen.
 
     public static class MySection extends ConfigSection { // a Config Section. Self-serializable. Of course it doesn't have to be defined inside of it's parent class, but it may be convenient
-        public MySection(){
+        public MySection() {
             super()
         }
 
@@ -73,14 +73,14 @@ public class MyConfig extends Config {
 
         public ValidatedIdentifierMap<Double> sectionMap = ValidatedIdentifierMap( //validation exists for common collections too, maps, lists, sets, and so on
             new LinkedHashMap(), //empty default map
-            ValidatedIdentifier.ofTag(Registries.ITEM.getId(Items.IRON_AXE),ItemTags.AXES), // the keys in this map can only be from the AXES tag
-            new ValidatedDouble(1.0,1.0,0.0) //map values are double restricted between 0.0 and 1.0
+            ValidatedIdentifier.ofTag(Registries.ITEM.getId(Items.IRON_AXE), ItemTags.AXES), // the keys in this map can only be from the AXES tag
+            new ValidatedDouble(1.0, 1.0, 0.0) //map values are double restricted between 0.0 and 1.0
         );
     }
 }
 ```
 
-## 3. Config Registration
+## 3. Config Registration [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#steps)
 Configs are accessed via an `INSTANCE` pattern. Access in this manner, with the API calls for registration and loading described below, prevents "too-early" access to a config that hasn't been populated with live data.
 1. [`registerAndLoadConfig`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.api/-config-api/index.html#195300946%2FFunctions%2F769193423). The API call for registering and loading a config from file, as the name implies. It will also automatically create the file if none exists. Select your [`RegisterType`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.api/-register-type/index) based on the user needs for the config settings
     1. `BOTH` - Default, will have a GUI client side, and will also auto-sync between servers and clients.
@@ -121,7 +121,7 @@ class Configs {
 }
 ```
 
-## 4. Polish
+## 4. Polish [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#steps)
 Your basic config is complete! But the features are only just beginning. Read on to take your config to the next level! Or don't. Fzzy Config will work for you either way :).
 
 ### Validation
@@ -148,7 +148,7 @@ Most aspects of a config are automatically translatable. You don't _have_ to tra
 
 Translations are covered in detail at [[Translation]].
 
-## Integration into your Mod
+## 5. Integration into your Mod [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#steps)
 You've got a shiny, polished up config! How do you use it? There are two basic answers, both very easy!
 1. Simply call the fields as you normally would.
 2. `ValidatedField` instances are suppliers. Simply add `.get()` to the end.
