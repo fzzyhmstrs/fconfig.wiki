@@ -16,7 +16,7 @@ Expression mathExpression = Expression.parse(math);
 ```
 
 ## Evaluating an Expression
-Once you have your expression, outputs are evaluated by passing\ replacement values for each placeholder character, as applicable, into the `eval` or `evalSafe` (recommended) methods.
+Once you have your expression, outputs are evaluated by passing replacement values for each placeholder character, as applicable, into the `eval` or `evalSafe` (recommended) methods.
 ``` kotlin
 // kotlin
 val mathMap = mapOf('x' to 2.5)
