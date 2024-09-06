@@ -16,7 +16,7 @@ Augment the functionality of your configs with these annotations. The currently 
 * [`@ConvertFrom`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#convertfrom) - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
 * [`@IgnoreVisibility`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#ignorevisibility) - Classes marked with this annotation can have fields/properties with lower visibility than public
 
-## ClientModifiable
+## ClientModifiable [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@ClientModifiable` is for use on **synced** settings. It marks that any user, regardless of permission or operator status, can edit the setting and push updates to the server and other clients. **Use this annotation with caution!**
 ``` kotlin
 // kotlin
@@ -29,7 +29,7 @@ var myUnImportantSetting = false
 public boolean myUnImportantSetting = false
 ```
 
-## WithPerms
+## WithPerms [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@WithPerms` sets a special permission requirement for a setting. All configs have a overall required permission level, this individually modifies the perms of one setting. The overall perms can also be changed for a config. By default they are permission level 2 (gamemaster).
 ``` kotlin
 // kotlin
@@ -62,7 +62,7 @@ public class MyConfig extends Config {
 }
 ```
 
-## WithCustomPerms and AdminLevel
+## WithCustomPerms and AdminLevel [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 Introduced as of 0.4.0.
 
 These two annotations work together as a pair to define permissions for a config based on LuckPerms/Forge Config API "node" style permissions. Permissions attached to a specific setting will take precedence over ones defined for the entire class.
@@ -90,7 +90,7 @@ public class MyConfig extends Config {
 }
 ```
 
-## NonSync
+## NonSync [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@NonSync` excludes a field from server-client synchronization, and by extension removes and permission requirements (as the setting can't affect the server anyways). This is primarily useful for client-only settings. Before using this annotation, consider if you can have an entire client-sided config separate from any synced configs. See [New Configs - Config Registration](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#3-config-registration) for details.
 ``` kotlin
 // java
@@ -103,7 +103,7 @@ var myNonSyncedField = 5
 public int myNonSyncedField = 5
 ```
 
-## Version
+## Version [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@Version` marks a config class with a version integer. This can be used for simple record-keeping, of course, or used to handle potentially breaking updates in a meaningful manner. The version is marked at the top of the .toml file (0 by default) and the serialized version is compared against an annotated version integer, if any. If a mismatch is detected, the configs `update()` method is called for mismatch handling.
 ``` kotlin
 // kotlin
@@ -134,7 +134,7 @@ public class MyConfig extends Config{
 }
 ```
 
-## ~~RequiresRestart~~
+## ~~RequiresRestart~~ [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 Deprecated as of 0.4.0. Use `@RequiresAction` instead ([see below](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresaction))
 
 `@RequiresRestart` indicates that a marked field (or every field within a marked class) will need the client and/or server restarted in order for changes to take effect. If the user makes a change that requires a restart, they will be prompted in the chat menu, and a server log message will be printed. If a client joins to a server and the client finds that there are `@RequiresRestart` fields that don't match to the servers incoming config synchronization, they will be disconnected and prompted to either restart or go back to the main menu.
@@ -152,7 +152,7 @@ The screen show to clients if they joined with un-synced configs with difference
 
 ![image](https://github.com/fzzyhmstrs/fconfig/assets/72876796/e3c43b81-b78b-440a-bb88-a682a19d27ea)
 
-## RequiresAction
+## RequiresAction [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 Introduced as of 0.4.0.
 
 `@RequiresAction` indicates that the user will need to take a certain action if a marked field (or any field in a marked class) is changed, in order for the change to take full effect. The actions available are prioritized based on their Enum ordinal, so you can annotate a class with a certain action, but upgrade particular settings with a separate annotation of higher priority.
@@ -182,7 +182,7 @@ public Identifier guiTheme = Identifier.of(MOD_ID, "default_theme"); // some sor
 ```
 If `Action.RESTART` is used, a connecting client will be presented with the same restart screen as shown above in `@RequiresRestart`
 
-## ConvertFrom
+## ConvertFrom [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@ConvertFrom` provides the deserializer with the path and file name to a pre-existing config file from an old config library. The deserializer will do its best to scrape still-relevant data from the old file, and then discard it.
 
 Supported file types:
@@ -210,7 +210,7 @@ public class ConfigImpl extends Config {
 }
 ```
 
-## IgnoreVisibility
+## IgnoreVisibility [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@IgnoreVisiblity` tells the serializer that it should not ignore non-public fields. It will attempt to access widen private, protected, etc. fields and properties while performing de/serialization. This is useful if you want to make a config in a typical Java style, with private fields that have getters and setters as needed.
 
 NOTE: this can also be used on a `ConfigSection`, or a class wrapped by a `ValidatedAny`, to enable the class type to be less-than-public.
