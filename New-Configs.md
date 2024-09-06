@@ -5,7 +5,7 @@ Creating a brand new config system based on Fzzy Config? Lets get started! This 
 2. [Config class(es) creation](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#2-config-creation-)
 3. [Config Registration](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#3-config-registration-)
 4. [Polish](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#4-polish-)
-5. [Integration into the Mod](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#integration-into-your-mod-)
+5. [Integration into the Mod](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#5-integration-into-your-mod-)
 
 ## 1. Development of a Config Layout [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#steps)
 Before you get into the nitty gritty of your Config implementation, determine a layout first. This layout will play a critical role in how the configs are laid out visually, the user experience of navigating your settings, and how you interact with the config internally.
