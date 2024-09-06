@@ -108,13 +108,14 @@ object Configs {
 // java
 class Configs {
     //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
-    public static MyConfig myConfig = ConfigApi.registerAndLoadConfig(MyConfig::new);
+    //ConfigApiJava can come in handy to avoid pernicious compiler errors depending on your IDE and gradle setup.
+    public static MyConfig myConfig = ConfigApiJava.registerAndLoadConfig(MyConfig::new);
 
     //adding the registerType, you can register a config as client-only. No syncing will occur. Useful for client-only mods.
-    public static MyConfig myClientOnlyConfig = ConfigApi.registerAndLoadConfig(MyConfig::new, RegisterType.CLIENT);
+    public static MyConfig myClientOnlyConfig = ConfigApiJava.registerAndLoadConfig(MyConfig::new, RegisterType.CLIENT);
 
     //adding the registerType, you can register a config as sync-only. Their won't be any client-side GUI functionality, so the config will only be editable from the file itself, but it will auto-sync with clients.
-    public static MyConfig mySyncedOnlyConfig = ConfigApi.registerAndLoadConfig(MyConfig::new, RegisterType.SERVER);
+    public static MyConfig mySyncedOnlyConfig = ConfigApiJava.registerAndLoadConfig(MyConfig::new, RegisterType.SERVER);
 
     //Init function would be called in ModInitializer or some other entrypoint. Not strictly necessary if loading on-reference is ok.
     public static void init() {}
