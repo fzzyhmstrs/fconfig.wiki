@@ -21,7 +21,7 @@ An example conversion from Cloth/Auto Config:
 class GeneralConfig: ConfigData { ... }
 
 // after
-class GeneralConfig: Config(Identifier(MODID, "general") { ... }
+class GeneralConfig: Config(Identifier.of(MODID, "general") { ... }
 ```
 
 ``` java
@@ -34,7 +34,7 @@ public class GeneralConfig implements ConfigData { ... }
 // after
 public class GeneralConfig implements Config { 
     public GeneralConfig(){
-        super(new Identifier(MODID, "general");
+        super(Identifier.of(MODID, "general");
     }
 }
 ```
