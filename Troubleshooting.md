@@ -35,7 +35,7 @@ Since FzzyConfig is written in kotlin, there are certain incompatibilities you m
 * `modCompileOnly` FabricLanguageKotlin - The robust solution, simply add kotlin to your compile classpath with FLK or similar.
 
 ## TestMod Crashes
-Currently Fzzy COnfig isn't on a "true" Maven, so the full maven.pom isn't available. As such, transitive dependencies aren't available. This causes issues when you try to `runClient`.
+Currently Fzzy Config isn't on a "true" Maven, so the full maven.pom isn't available. As such, transitive dependencies aren't available. This causes issues when you try to `runClient`. (I'll be publishing to a real maven repository eventually).
 ``` kotlin
 \\build.gradle.kts
 repositories {
