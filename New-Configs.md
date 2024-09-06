@@ -23,7 +23,7 @@ With your layout in mind, create some config classes and fill them with the sett
 _\* If you use the `IgnoreVisibility` annotation, you can set the visibility less than public (private, protected, etc)._
 ``` kotlin
 // kotlin
-internal class MyConfig: Config(Identifier.of(MOD_ID,"my_config")) {
+internal class MyConfig: Config(Identifier.of(MOD_ID, "my_config")) {
 
     var bareDouble = 5.0 // A double without validation. It will still have basic type-validation backing it internally.
 
@@ -53,7 +53,7 @@ internal class MyConfig: Config(Identifier.of(MOD_ID,"my_config")) {
 public class MyConfig extends Config {
 
     public MyConfig() {
-        super(Identifier.of(MOD_ID,"my_config"));
+        super(Identifier.of(MOD_ID, "my_config"));
     }
 
     public double bareDouble = 5.0; // A double without validation. It will still have basic type-validation backing it internally.
