@@ -7,9 +7,11 @@ Translation in most places in Fzzy Config is a matched pair of keys:
 * Description: `my_config.my_section.myField.desc`
 
 The following pieces and parts automatically support these pairs:
-* [[Validation]]
+* [[Validation]] (including automatic validation of "plain" values)
 * Config classes
 * Config sections
+
+So almost every piece of your config will automatically support translation and tooltips! If there is something in your that isn't getting captured, simply implement `Translatable` on that escapee.
 
 ## Fallbacks
 If not provided with fallbacks, Fzzy Config will do it's best to provide stand-ins where possible.
