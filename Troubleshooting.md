@@ -28,3 +28,32 @@ public class MyObject{ ... } //can be a plain object
 public MyObject2 myObject2 = new MyObject2();
 public class MyObject2 implements Walkable{ ... } //implements walkable
 ```
+
+## Java Compiler Errors
+Since FzzyConfig is written in kotlin, there are certain incompatibilities you might run into if you are writing a java mod. 
+* `ConfigApiJava` - This may solve issues with registration, commonly caused by certain kotlin classes such as `Function0` not being present in java build environment
+* `modCompileOnly` FabricLanguageKotlin - The robust solution, simply add kotlin to your compile classpath with FLK or similar.
+
+## TestMod Crashes
+Currently Fzzy COnfig isn't on a "true" Maven, so the full maven.pom isn't available. As such, transitive dependencies aren't available. This causes issues when you try to `runClient`.
+``` kotlin
+\\build.gradle.kts
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    val tomlktVersion: String by project
+    modLocalRuntimeOnly("net.peanuuutz.tomlkt:tomlkt-jvm:$tomlktVersion")
+}
+```
+``` groovy
+\\build.gradle
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    modLocalRuntimeOnly "net.peanuuutz.tomlkt:tomlkt-jvm:${project.tomlktVersion}"
+}
+```
