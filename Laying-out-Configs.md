@@ -1,13 +1,13 @@
-Proper layout of a config can make or break user and modder experience in and out of game. Determine the flow of your config settings, how they are or will be grouped into common themes, and create a layout matching player and your expectations for navigation, maintenance, and use.
+Proper layout of a config can make or break user and modder experience in and out of game. Determine the flow of your config settings, how they are or will be grouped into common themes, and create a layout matching expectations for navigation, maintenance, and use.
 
 ## 1. How Many Configs?
 The first question to ask; how many config files will there be? For small mods, one config class will almost always be enough. For more complex mods, breaking configs into parts can be very beneficial.
 * _This choice will also affect what the player sees when they open your 'root' config screen._
 
-**NOTE: Config registration can be separated into synced and non-synced (client-side) configs. If you have client-only settings, consider taking the two+ config route and putting all client settings into their own config(s)**
+**NOTE: Config registration can be separated into synced and non-synced (client-side) configs. If you have client-only settings, consider splitting your config and putting all client settings together into their own config(s)**
 
 ### [Simple] One Config
-For small mods or if you want to be simple and quick about things, create one config class with all settings in one place. 
+For small mods or if you want to be quick about things, create one config class with all settings in one place. 
 * _The screen will open to the config settings screen itself, with all options laid out in a list._
 * _There will be one .toml file managing all stored data for your config._
 
@@ -17,7 +17,7 @@ Fzzy Config maintains the declaration order of settings when displaying them in-
 ![SingleConfig](https://github.com/fzzyhmstrs/fconfig/assets/72876796/07e6dce3-4539-470e-b7b9-c56987197a41)
 
 ### [Beyond] Two+ Configs
-Fzzy Config makes organizing and partitioning your config settings very easy. Simply create multiple config classes with the same namespace and they will be automatically grouped together in-game.
+Fzzy Config makes organizing and partitioning your config settings easy. Create multiple config classes with the same namespace and they will be automatically grouped together in-game.
 * _The main screen will be a 'config selector', with buttons leading to each individual config screen._
 * _One .toml file will be generated per config class._
 
@@ -30,7 +30,7 @@ Like single config layouts, items within a config class should be organized in a
 ![TwoPlusConfig](https://github.com/fzzyhmstrs/fconfig/assets/72876796/77592618-735b-4078-acf3-de576126ac69)
 
 ## 2. Sub-Config Organization
-Large configs benefit from being broken up into sub-configs, if separate config classes aren't suitable. Fzzy Config supports sub-configs in two primary ways. Both methods involve the creation of subconfig classes that are instantiated inside and called from the parent config.
+Large configs benefit from being broken up into parts, if separate config classes aren't suitable. Fzzy Config supports sub-configs in two primary ways. Both methods involve the creation of separate classes that are instantiated inside and called from the parent config.
 
 ### Sections
 Subconfig classes can be extended from [`ConfigSection`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.config/-config-section). Subconfigs made this way will open a new, separate config screen of their own on top of the parent config screen.
@@ -39,7 +39,7 @@ Subconfig classes can be extended from [`ConfigSection`](https://fzzyhmstrs.gith
 
 ``` kotlin
 // kotlin
-class ItemsConfig: Config(Identifier(MOD_ID,"items_config")) {
+class ItemsConfig: Config(Identifier.of(MOD_ID, "items_config")) {
 
     //settings that apply to all items can go in the parent class
 
@@ -70,7 +70,7 @@ class ItemsConfig: Config(Identifier(MOD_ID,"items_config")) {
 public class ItemsConfig extends Config {
 
     public ItemsConfig() {
-        super(new Identifier(MOD_ID,"items_config"));
+        super(Identifier.of(MOD_ID, "items_config"));
     }
 
     //settings that apply to all items can go in the parent class
@@ -104,14 +104,14 @@ public class ItemsConfig extends Config {
 
 ``` kotlin
 // kotlin
-class BoisConfig: Config(Identifier(MOD_ID,"bois_config")) {
+class BoisConfig: Config(Identifier.of(MOD_ID, "bois_config")) {
 
     // If there are common clusters of settings you want to use in many places, such as mob stats,
     // you can use ValidatedAny to implement arrangements of settings from one common source
+    // the empty constructor is needed for serialization
+    class BoiStats(hp: Double, dmg: Double, spd: Double): Walkable { //this doesn't *have* to implement Walkable, but it enables automatic validation
 
-    class BoiStats(hp: Double, dmg: Double, spd: Double): Walkable { //this doesn't have to implement Walkable, but it enables automatic validation
-
-        constructor(): this(20.0,5.0,0.3) // empty constructor for serialization and validation
+        constructor(): this(20.0, 5.0, 0.3) // empty constructor for serialization and validation
 
         var health = hp
         var damage = dmg
@@ -126,7 +126,7 @@ class BoisConfig: Config(Identifier(MOD_ID,"bois_config")) {
 
     var regularBoi = ValidatedAny(BoiStats())
 
-    // you don't need to use ValidatedAny! FzzyConfig knows to wrap objects with one internally if they implement Walkable
+    // you don't need to use ValidatedAny! FzzyConfig knows to wrap objects internally if they implement Walkable
     var plainBoi = BoiStats()
 }
 ```
@@ -136,12 +136,12 @@ class BoisConfig: Config(Identifier(MOD_ID,"bois_config")) {
 public class BoisConfig extends Config {
 
     public BoisConfig(){
-        super(new Identifier(MOD_ID,"bois_config"));
+        super(Identifier.of(MOD_ID, "bois_config"));
     }
 
     // If there are common clusters of settings you want to use in many places, such as mob stats,
     // you can use ValidatedAny to implement arrangements of settings from one common source
-
+    // the empty constructor is needed for serialization
     class BoiStats implements Walkable { //this doesn't have to implement Walkable, but it enables automatic validation
 
         public BoiStats() {
