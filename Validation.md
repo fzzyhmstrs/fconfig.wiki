@@ -6,23 +6,18 @@ Every read, write, and update is checked for errors and problems are either auto
 
 ## Validation Options
 Below is a (potentially non-exhaustive) list of types that Fzzy Config has validation tools for.
-* Integer
-* Long
-* Short
-* Byte
-* Double
-* Float
-* Boolean
-* Lists
-* Sets
-* Maps
-* Enums
-* Mathematical Expression
-* Color
-* Identifier
-* TagKey
-* Ingredient
-* Arbitrary Objects
+* [Int / Long / Short / Byte / Double / Float](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#numbers-)
+* [Boolean](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#booleans-)
+* [Lists](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
+* [Sets](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
+* [Maps](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
+* [Enums](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#enums-)
+* [Mathematical Expression](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#math-expression-)
+* [Color](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#color-)
+* [Identifier](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#identifier-)
+* [TagKey](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#tagkey-)
+* [Ingredient](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#ingredient-)
+* [Arbitrary Objects](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#object-)
 
 ## Validation Concepts
 
@@ -46,7 +41,7 @@ For more specific control of your settings, in the vein of Minecraft `GameOption
 * Suggest inputs to users
 * In some places define the widget used in-game
 
-## Numbers
+## Numbers [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 All primitive number types have validation tools. Validation:
 * Controls the number type: bytes stay bytes etc.
 * Define a minimum allowable value
@@ -56,11 +51,13 @@ All primitive number types have validation tools. Validation:
 Number validation can be defined by using one of the six subclasses of `ValidatedNumber`. By default the allowable min and max will be the entire range of the type (Integer.MIN_VALUE to Integer.MAX_VALUE, for example)
 ``` kotlin
 //kotlin
-var myValidatedFloat = ValidatedFloat(0.5f,1f,0f) // default value, max value, min value
+var mySimpleFloat = 0.5f // this value is backed by automatic validation, with no max or min bound
+var myValidatedFloat = ValidatedFloat(0.5f, 1f, 0f) // default value, max value, min value
 ```
 
 ``` java
 //java
+public float myValidatedFloat = 0.5f; // this value is backed by automatic validation, with no max or min bound
 public ValidatedFloat myValidatedFloat = new ValidatedFloat(0.5f,1f,0f); // default value, max value, min value
 ```
 
@@ -68,18 +65,18 @@ public ValidatedFloat myValidatedFloat = new ValidatedFloat(0.5f,1f,0f); // defa
 Validated Numbers each have their own partnered Annotation you can use to annotate an otherwise plain field with.
 ``` kotlin
 // kotlin
-@ValidatedFloat.Restrict(0f,1f)
+@ValidatedFloat.Restrict(0f, 1f) // the previously unbounded simple float now has automatic validation with bounds between 0 and 1.
 var myValidatedFloat = 0.5f
 ```
 
 ``` java
 // java
-@ValidatedFloat.Restrict(min = 0f, max = 1f)
+@ValidatedFloat.Restrict(min = 0f, max = 1f) // the previously unbounded simple float now has automatic validation with bounds between 0 and 1.
 public float myValidatedFloat = 0.5f
 ```
 
 ### Shorthands
-Fzzy Config has shorthand contructors for validated numbers. These are generally used to provide Validators for other validation constructors, like Lists or Maps, where you need a ValidatedNumber but may not have any actual need for restrictions.
+Fzzy Config has shorthand contructors for validated numbers. These are generally used to provide Validators for other validation constructors, like Lists or Maps, where you need a ValidatedNumber but may not have any need for restriction.
 ``` kotlin
 // kotlin
 var myValidatedFloat = ValidatedFloat()
@@ -90,19 +87,21 @@ var myValidatedFloat = ValidatedFloat()
 public ValidatedFloat myValidatedFloat = new ValidatedFloat();
 ```
 
-## Booleans
+## Booleans [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Booleans are very simple things. In general, you never need to define validation for booleans except when needed for use in other validation.
 ``` kotlin
 // kotlin
-var myValidatedBoolean = ValidatedBoolean()
+var mySimpleBoolean = true // this will work fine.
+var myValidatedBoolean = ValidatedBoolean() // typically not needed; ValidatedBoolean might be used if you are making a ValidatedMap<String, Boolean>.
 ```
 
 ``` java
 //java
-public ValidatedBoolean myValidatedBoolean = new ValidatedBoolean();
+public boolean mySimpleBoolean = true; // this will work fine.
+public ValidatedBoolean myValidatedBoolean = new ValidatedBoolean(); // typically not needed; ValidatedBoolean might be used if you are making a ValidatedMap<String, Boolean>.
 ```
 
-## Collections
+## Collections [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Fzzy Config has validation tools for lists, maps, and sets. Each of these constructs has builders and other intricacies that are best digested thoroughly by visiting the documentation:
 
 [Validated Collections](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.validation.collection/index.html)
@@ -137,41 +136,43 @@ public ValidatedList<Integer> validatedIntList = ValidatedList.ofInt(1,2,5,10);
 public ValidatedSet<Integer> validatedIntSet = ValidatedSet.ofInt(1,2,5,10);
 ```
 
-## Enums
+## Enums [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Any enum included in a Config is automatically validated, but much like booleans making ValidatedEnums may be useful for constructing other valdiation types.
 ``` kotlin
 // kotlin
-enum class MyEnum{
+enum class MyEnum {
     A,
     B,
     C
 }
 
-var validatedEnum = ValidatedEnum(MyEnum.A)
+var simpleEnum = MyEnum.A //this will work most of the time
+var validatedEnum = ValidatedEnum(MyEnum.A, ValidatedEnum.WidgetType.CYCLING) //ValidatedEnum can be used to customize the GUI appearance
 var validatedEnumExtension = MyEnum.A.validated() // kotlin extension function for validating an enum automatically
 ```
 
 ``` java
 // java
-public enum MyEnum{
+public enum MyEnum {
     A,
     B,
     C
 }
 
-public ValidatedEnum<MyEnum> validatedEnum = new ValidatedEnum(MyEnum.A);
+public MyEnum simpleEnum = MyEnum.A; //this will work most of the time
+public ValidatedEnum<MyEnum> validatedEnum = new ValidatedEnum(MyEnum.A, ValidatedEnum.WidgetType.CYCLING); //ValidatedEnum can be used to customize the GUI appearance
 ```
 
 ### Translation
-Enums can implement a special interface `EnumTranslatable`. See [[Translation]] for details.
+Enums can implement a special interface `EnumTranslatable`. See [Translation](https://github.com/fzzyhmstrs/fconfig/wiki/Translation#enumtranslatable) for details.
 
-## Math Expression
+## Math Expression [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Fzzy Config has a built-in math engine called `Expression`. See the [[Expressions]] article for more details.
 
-## Color
+## Color [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Fzzy Config has a built-in Color system with full validation support and conversion to and from RGB, RGB integers, hex strings, and more. See the [[Colors]] article for more details.
 
-## Identifier
+## Identifier [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 `ValidatedIdentifier` is one of the more powerful validation tools at the Fzzy Config modders disposal. `ValidatedIdentifier` can provide:
 * Suggestions for allowable identifiers
 * Restrictions based on tags, registries, or pre-defined lists
@@ -179,24 +180,24 @@ Fzzy Config has a built-in Color system with full validation support and convers
 
 For more details, check out the related documentation:
 * [Validated Identifier](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.validation.minecraft/-validated-identifier/index.html)
-* [Allow Identifiers](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.util/-allowable-identifiers/index.html)
+* [Allowable Identifiers](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.util/-allowable-identifiers/index.html)
 
-## TagKey
+## TagKey [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 FzzyConfig can automatically validate TagKeys from any registry. Validated Tags also provide suggestions to the user.
 ``` kotlin
 // kotlin
-// Validated tags accept a predicate that can be used to filter a tag further.
-var validatedTag = ValidatedTagKey(ItemTags.AXES, {id -> id.namespace == "minecraft})
+// Validated tags accept a predicate that can be used to filter a tag further. This example will allow any vanilla minecraft tag.
+var validatedTag = ValidatedTagKey(ItemTags.AXES, {id -> id.namespace == "minecraft" })
 var shortHandTag = ItemTags.AXES.validated() // kotlin extension function for quick validation
 ```
 
 ``` java
 // java
-// Validated tags accept a predicate that can be used to filter a tag further.
-public ValidatedTagKey<Item> validatedTag = ValidatedTagKey(ItemTags.AXES, {id -> id != Identifier("netherite_axe")})
+// Validated tags accept a predicate that can be used to filter a tag further. This example allows any tag except `minecraft:burnable_logs`
+public ValidatedTagKey<Item> validatedTag = ValidatedTagKey(ItemTags.AXES, id -> id != Identifier.of("burnable_logs"));
 ```
 
-## Ingredient
+## Ingredient [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Minecraft ingredients can be validated, with restrictions placed on the three ways you can construct Ingredients (single item, item list, item tag)
 
 ### Creation
@@ -204,10 +205,10 @@ ValidatedIngredients are constructed from one of three constructors based on the
 ``` kotlin
 // kotlin
 // A validated Ingredient for a single item
-val validatedIngredientItem = ValidatedIngredient(Identifier("oak_log"))
+val validatedIngredientItem = ValidatedIngredient(Identifier.of("oak_log"))
 
 // A validated ingredient accepting a set of items
-val validatedIngredientList = ValidatedIngredient(setOf(Identifier("oak_log"),Identifier("dark_oak_log")))
+val validatedIngredientList = ValidatedIngredient(setOf(Identifier.of("oak_log"), Identifier.of("dark_oak_log")))
 
 // A validated ingredient utilizing a tag
 val validatedIngredientTag = ValidatedIngredient(ItemTags.LOGS_THAT_BURN)
@@ -219,22 +220,22 @@ val validatedIngredientIngredient: Ingredient = validatedIngredientItem.toIngred
 ``` java
 //java
 // A validated Ingredient for a single item
-public ValidatedIngredient validatedIngredientItem = new ValidatedIngredient(new Identifier("oak_log"));
+public ValidatedIngredient validatedIngredientItem = new ValidatedIngredient(Identifier.of("oak_log"));
 
 // A validated ingredient accepting a set of items
-public ValidatedIngredient validatedIngredientList = new ValidatedIngredient(Set.of(new Identifier("oak_log"),new Identifier("dark_oak_log")));
+public ValidatedIngredient validatedIngredientList = new ValidatedIngredient(Set.of(Identifier.of("oak_log"), Identifier.of("dark_oak_log")));
 
 // A validated ingredient utilizing a tag
 public ValidatedIngredient validatedIngredientTag = new ValidatedIngredient(ItemTags.LOGS_THAT_BURN);
 
 //get the ingredient from the holder for use in Materials etc
-public Ingredient validatedIngredientIngredient = validatedIngredientItem.toIngredient()
+public Ingredient validatedIngredientIngredient = validatedIngredientItem.toIngredient();
 ```
 
 ### Usage
-`ValidatedIngredient` is not an ingredient itself, and does not hold ingredients. It lazily creates ingredients only when needed. This prevents an ingredient from being created before the source for the ingredient is ready (before a tag is populated, for example). As seen in the code examples above, call `toIngredient()` to have the validation supply an ingredient.
+`ValidatedIngredient` is not an ingredient itself, and does not hold ingredients. It lazily creates ingredients only when needed. This prevents an ingredient from being created before the source for the ingredient is ready (before a tag is populated, for example). Call `toIngredient()` to have the validation supply an ingredient.
 
-## Object
-Arbitrary POJO/POKO can be validated. Fzzy Config will automatically wrap any object that implements `Walkable`, or you can construct validation manually with `ValidatedAny`. The validation constructs a "mini-config" around the object; any validation or validatable fields included within the object will be validated just like a proper config.
+## Object [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
+Arbitrary POJO/POKO (plain ol' objects) can be validated. Fzzy Config will automatically wrap any object that implements `Walkable`, or you can construct validation manually with `ValidatedAny`. The validation constructs a "mini-config" around the object; any validation or applicable fields included within the object will be validated just like a proper config. [[Annotations]] relevant to configs like `@IgnoreVisibility` work for these objects also.
 
 See examples of ValidatedAny at [Laying out Configs](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#objects)
