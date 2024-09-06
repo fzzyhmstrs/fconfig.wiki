@@ -21,7 +21,7 @@ var validatedColorOpaque = ValidatedColor(0, 128, 255)
 var validatedColorSimple = ValidatedColor()
 
 //Validated color built from a java Color. This color will not allow transparency
-var validatedColorColor = ValidatedColor(Color(1f,0.5f,0f),false)
+var validatedColorColor = ValidatedColor(Color(1f,0.5f,0f), false)
 
 //kotlin extension function. validated color built from a hex string, with transparency enabled.
 var validatedColorString = "D6FF00AA".validatedColor(true)
@@ -42,7 +42,7 @@ public ValidatedColor validatedColorOpaque = new ValidatedColor(0, 128, 255);
 public ValidatedColor validatedColorSimple = new ValidatedColor();
 
 //Validated color built from a java Color. This color will not allow transparency
-public ValidatedColor validatedColorColor = new ValidatedColor(new Color(1f,0.5f,0f),false);
+public ValidatedColor validatedColorColor = new ValidatedColor(new Color(1f,0.5f,0f), false);
 
 ```
 
