@@ -9,8 +9,6 @@ Below is a (potentially non-exhaustive) list of types that Fzzy Config has valid
 * [Int / Long / Short / Byte / Double / Float](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#numbers-)
 * [Boolean](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#booleans-)
 * [Lists / Sets / Maps](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
-* [Sets](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
-* [Maps](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#collections-)
 * [Enums](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#enums-)
 * [Mathematical Expression](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#math-expression-)
 * [Color](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#color-)
