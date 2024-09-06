@@ -52,12 +52,12 @@ For example:
 ``` kotlin
 // kotlin
 //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
-var myConfig = ConfigApi.registerAndLoadConfig({ MyConfig() })
+var myConfig = ConfigApi.registerAndLoadConfig(::MyConfig)
 ```
 ``` java
 // java
 //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
-public static MyConfig myConfig = ConfigApi.registerAndLoadConfig(() -> new MyConfig());
+public static MyConfig myConfig = ConfigApi.registerAndLoadConfig(MyConfig::new);
 ```
 
 Fzzy Config won't "deserialize in place", as it needs access to instances of the config class. Loading and storing a config managed this way is easy with a Config/Impl pair or an INSTANCE pattern.
@@ -66,20 +66,20 @@ Fzzy Config won't "deserialize in place", as it needs access to instances of the
 
 /* Config/Impl pair */
 
-// access you config data here
+// access you config data here via Configs.myConfig.[etc]
 object Configs {
-    var myConfig = ConfigApi.registerAndLoadConfig({ MyConfig() })
+    var myConfig = ConfigApi.registerAndLoadConfig(::MyConfig)
 }
 
 //create the config "template" here
-class MyConfig: Config(Identifier(MODID, "my_config)){ ... }
+class MyConfig: Config(Identifier.of(MODID, "my_config")){ ... }
 
 /* Instance pattern */
 
-class MyConfig: Config(Identifier(MODID, "my_config)) { 
+class MyConfig: Config(Identifier.of(MODID, "my_config")) { 
     // instance your config for access in a companion object
     companion object {
-        var INSTANCE = ConfigApi.registerAndLoadConfig({ MyConfig() })
+        var INSTANCE = ConfigApi.registerAndLoadConfig(::MyConfig)
     }
     ...
 }
@@ -91,7 +91,7 @@ class MyConfig: Config(Identifier(MODID, "my_config)) {
 
 // access you config data here
 public class Configs {
-    public static MyConfig myConfig = ConfigApi.registerAndLoadConfig(() -> new MyConfig());
+    public static MyConfig myConfig = ConfigApi.registerAndLoadConfig(MyConfig::new);
 }
 
 //create the config "template" here
@@ -103,25 +103,25 @@ class MyConfig extends Config {
     //constructor here
 
     // instance your config for access in a static field
-    public static MyConfig INSTANCE = ConfigApi.registerAndLoadConfig(() -> new MyConfig());
+    public static MyConfig INSTANCE = ConfigApi.registerAndLoadConfig(MyConfig::new);
     ...
 }
 ```
 
 ## 3. Redo Polish
-Naturally, most if not all of the bits and bobs that might have come with the past library (annotations, translations, etc.) won't work with Fzzy Config. Fret not! Fzzy Config has a wide array of options of its own.
+Naturally, most of the bits and bobs that came with the past library (annotations, translations, etc.) won't work with Fzzy Config. Fret not! Fzzy Config has an array of options of its own.
 
 ### Translation
-Used something like `@ConfigEntry.Gui.Tooltip` from Cloth before? No need with Fzzy Config. All pieces of a config are translatable and describable by default. Check out the translations guide to learn more
+Used something like `@ConfigEntry.Gui.Tooltip` from Cloth before? No need with Fzzy Config. All pieces of a config are translatable and describable by default. Check out the translations guide to learn more:
 
 [[Translation]]
 
 ### Validation
-Fzzy Config has a very robust suite of validation options. In fact, it's built on validation as a foundation of its very functionality! Utilize these tools purposefully or not, Fzzy Config will apply them in the background in some form or fashion to keep everything in your config in tip-top shape.
+Fzzy Config has a very robust suite of validation options. In fact, it's built on validation as a foundation of its very functionality! Utilize these tools purposefully or not, either way Fzzy Config will apply them in the background in some form or fashion to keep everything in your config in tip-top shape.
 
 [[Validation]]
 
 ### Annotations
-Fzzy Config has a powerful arrangement of Annotations of its own to bring that flavor and depth of function you need to your refactored config.
+Fzzy Config has a powerful set of Annotations to bring the depth of function you need to your refactored config.
 
 [[Annotations]]
