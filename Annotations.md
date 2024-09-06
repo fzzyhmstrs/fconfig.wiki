@@ -6,14 +6,15 @@ Annotations in Fzzy Config are split into two broad categories; Toml Annotations
 
 ## Config Annotations
 Augment the functionality of your configs with these annotations. The currently available list of annotations is:
-* `@ClientModifiable` - Fields marked with this will be editable by clients regardless of permission level
-* `@WithPerms` - Defines the permission level needed for clients to edit server settings marked with this
-* `@NonSync` - Defines a field as client-only. Editable regardless of perms, and won't sync to/from servers
-* `@Version` - Sets the version of a config class, used for version-managed updates
-* `@RequiresRestart` - (Deprecated as of 0.4.0) Fields or classes marked with this will prompt a user restart after syncing
-* `@RequiresAction` - (As of 0.4.0) This will note that the user will need to take a particular action if they change the affected setting. Applies to fields and classes.
-* `@ConvertFrom` - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
-* `@IgnoreVisibility` - Classes marked with this annotation can have fields/properties with lower visibility than public
+* [`@ClientModifiable`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#clientmodifiable) - Fields marked with this will be editable by clients regardless of permission level
+* [`@WithPerms`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withperms) - Defines the permission level needed for clients to edit server settings marked with this
+* [`@WithCustomPerms` and `@AdminLevel`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withcustomperms-and-adminlevel) - Defines permission levels in a LuckPerms/Forge Permissions API style, with string-based "nodes"; optionally falling back to vanilla permission level.
+* [`@NonSync`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#nonsync) - Defines a field as client-only. Editable regardless of perms, and won't sync to/from servers
+* [`@Version`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#version) - Sets the version of a config class, used for version-managed updates
+* [`@RequiresRestart`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresrestart) - (Deprecated as of 0.4.0) Fields or classes marked with this will prompt a user restart after syncing
+* [`@RequiresAction`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresaction) - (As of 0.4.0) This will note that the user will need to take a particular action if they change the affected setting. Applies to fields and classes.
+* [`@ConvertFrom`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#convertfrom) - Specifies an old config file from a previous lib to scrape and convert into a Fzzy Config toml
+* [`@IgnoreVisibility`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#ignorevisibility) - Classes marked with this annotation can have fields/properties with lower visibility than public
 
 ## ClientModifiable
 `@ClientModifiable` is for use on **synced** settings. It marks that any user, regardless of permission or operator status, can edit the setting and push updates to the server and other clients. **Use this annotation with caution!**
@@ -33,9 +34,9 @@ public boolean myUnImportantSetting = false
 ``` kotlin
 // kotlin
 // changing the permission levels of an entire config
-class MyConfig: Config(Identifier("my_id")){
+class MyConfig: Config(Identifier.of("my_id")) {
     ...
-    override fun defaultPermLevel(): Int{
+    override fun defaultPermLevel(): Int {
         return 4 // default is 2, this sets the default perm level to 4 (owner)
     }
 
@@ -47,7 +48,7 @@ class MyConfig: Config(Identifier("my_id")){
 ``` java
 // java
 // changing the permission levels of an entire config
-public class MyConfig extends Config{
+public class MyConfig extends Config {
     //constructor goes here
     ...
     @Override
@@ -56,6 +57,34 @@ public class MyConfig extends Config{
     }
 
     @WithPerms(opLevel = 2) // this field is ok to be perm level 2 still, specially set it
+    public int mySpecialField = 2;
+    ...
+}
+```
+
+## WithCustomPerms and AdminLevel
+Introduced as of 0.4.0.
+
+These two annotations work together as a pair to define permissions for a config based on LuckPerms/Forge Config API "node" style permissions. Permissions attached to a specific setting will take precedence over ones defined for the entire class.
+1. `@WithCustomPerms` - Use this like `@WithPerms` to define permissions for a setting or class. Define all of the node strings that are permissible; generally speaking only the lowest level of a "chain" of nodes would be needed, admin wouldn't need to be called out if it inherits everything from mod, and mod is permissible in the annotation. Optionally a vanilla permission level can be provided as a fallback (in case LuckPerms isn't present, for example).
+2. `@AdminLevel` - In case of an access violation (a cheater, hacks, etc), this annotation defines who should be alerted to the issue; using the example from above, only admins might be included in this annotation, not mods. If not provided, Fzzy Config will fallback to anyone with vanilla admin access or higher (permission level >= 3)
+``` kotlin
+// kotlin
+@AdminAccess(["permissions_example.admin"], 3) // defines the permission nodes that are alerted of an access violation; falls back to vanilla admin or higher
+class MyConfig: Config(Identifier.of("my_id")) {
+    ...
+    @WithCustomPerms(["permissions_example.moderator", "permissions_example.temporary_admin"], 3) // permission nodes that have access to this setting (along with any inheriting nodes). Falls back to anyone with vanilla admin access or higher.
+    var mySpecialField = 2
+    ...
+}
+```
+``` java
+// java
+@AdminAccess(perms = ["permissions_example.admin"], fallback = 3) // defines the permission nodes that are alerted of an access violation; falls back to vanilla admin or higher
+public class MyConfig extends Config {
+    //constructor goes here
+    ...
+    @WithCustomPerms(perms = ["permissions_example.moderator", "permissions_example.temporary_admin"], fallback = 3) // permission nodes that have access to this setting (along with any inheriting nodes). Falls back to anyone with vanilla admin access or higher.
     public int mySpecialField = 2;
     ...
 }
@@ -106,7 +135,7 @@ public class MyConfig extends Config{
 ```
 
 ## ~~RequiresRestart~~
-Deprecated as of 0.4.0. Use `@RequiresAction` instead (see below)
+Deprecated as of 0.4.0. Use `@RequiresAction` instead ([see below](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresaction))
 
 `@RequiresRestart` indicates that a marked field (or every field within a marked class) will need the client and/or server restarted in order for changes to take effect. If the user makes a change that requires a restart, they will be prompted in the chat menu, and a server log message will be printed. If a client joins to a server and the client finds that there are `@RequiresRestart` fields that don't match to the servers incoming config synchronization, they will be disconnected and prompted to either restart or go back to the main menu.
 ``` kotlin
@@ -124,10 +153,12 @@ The screen show to clients if they joined with un-synced configs with difference
 ![image](https://github.com/fzzyhmstrs/fconfig/assets/72876796/e3c43b81-b78b-440a-bb88-a682a19d27ea)
 
 ## RequiresAction
+Introduced as of 0.4.0.
+
 `@RequiresAction` indicates that the user will need to take a certain action if a marked field (or any field in a marked class) is changed, in order for the change to take full effect. The actions available are prioritized based on their Enum ordinal, so you can annotate a class with a certain action, but upgrade particular settings with a separate annotation of higher priority.
 
 The available actions, from highest to lowest priority
-1. `RESTART`: Same action as `@RequiresRestart`. Will prompt the user after a change that a restart is needed, and will stop clients joining a server with a RESTART change, prompting that they restart their client after the sync to apply the changes.
+1. `RESTART`: Same action as `@RequiresRestart`. Will prompt the user after a change that a restart is needed, and will disconnect clients joining a server with a synced RESTART change, prompting that they restart their client after the sync to apply the changes.
 2. `RELOG`: Prompts the user that they need to disconnect and reconnect to their current world or server for changes to take effect.
 3. `RELOAD_BOTH`: Prompts the user that both datapacks and assets need to be reloaded.
 4. `RELOAD_DATA`: Prompts the user that datapacks need to be reloaded.
@@ -137,13 +168,19 @@ The available actions, from highest to lowest priority
 // kotlin
 @RequiresAction(Action.RESTART)
 var myItemDurability = 250 // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
+
+@RequiresAction(Action.RELOAD_RESOURCES)
+var guiTheme = Identifier.of(MOD_ID, "default_theme") // some sort of reloadable theme selector, that needs to reload resources to apply the new theme.
 ```
 ``` java
 // java
-@RequiresRestart
+@RequiresAction(action = Action.RESTART)
 public int myItemDurability = 250; // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
+
+@RequiresAction(action = Action.RELOAD_RESOURCES)
+public Identifier guiTheme = Identifier.of(MOD_ID, "default_theme"); // some sort of reloadable theme selector, that needs to reload resources to apply the new theme.
 ```
-The screen show to clients if they joined with un-synced configs with differences that require a restart. Configs have been synced by this time, so when they restart and rejoin, the screen will not appear again.
+If `Action.RESTART` is used, a connecting client will be presented with the same restart screen as shown above in `@RequiresRestart`
 
 ## ConvertFrom
 `@ConvertFrom` provides the deserializer with the path and file name to a pre-existing config file from an old config library. The deserializer will do its best to scrape still-relevant data from the old file, and then discard it.
@@ -157,8 +194,8 @@ Supported file types:
 The below examples will read an old file `./minecraft/config/example/config.json` and attempt to scrape as much relevant data from it as possible by converting it to TOML first and then using that converted file as input to the deserializer.
 ``` kotlin
 // kotlin
-@ConvertFrom("config.json","example")
-class ConfigImpl: Config(Identifier("example","config")) {
+@ConvertFrom("config.json", "example")
+class ConfigImpl: Config(Identifier.of("example", "config")) {
     //config stuff go here
 }
 ```
@@ -167,7 +204,7 @@ class ConfigImpl: Config(Identifier("example","config")) {
 @ConvertFrom(fileName = "config.json", folder = "example")
 public class ConfigImpl extends Config {
     public ConfigImpl {
-        super(new Identifier("example","config"));
+        super(new Identifier.of("example", "config"));
     }
     //config stuff go here
 }
@@ -180,7 +217,7 @@ NOTE: this can also be used on a `ConfigSection`, or a class wrapped by a `Valid
 ``` kotlin
 // kotlin
 @IgnoreVisibility
-class ConfigImpl: Config(Identifier("example","config")) {
+class ConfigImpl: Config(Identifier.of("example", "config")) {
     
     private val myPrivateProperty = 0
 
@@ -197,7 +234,7 @@ class ConfigImpl: Config(Identifier("example","config")) {
 @IgnoreVisibility
 public class ConfigImpl extends Config {
     public ConfigImpl {
-        super(new Identifier("example","config"));
+        super(new Identifier("example", "config"));
     }
 
     private int myPrivateField = 0;
