@@ -35,7 +35,7 @@ double mathResult = mathExpression.evalSafe(mathMap, 20.0); // evalSafe fails so
 // kotlin
 // example validated Expression; automatically parses and caches the Math Expression input in string form.
 // The user can input any equation they like as long as it uses x, y, both, or neither expected variables passed in the set
-val validatedExpression = ValidatedExpression("2.5 * x ^ 2 - 45 * y", setOf('x', 'y'))
+var validatedExpression = ValidatedExpression("2.5 * x ^ 2 - 45 * y", setOf('x', 'y'))
 ```
 ``` java
 // java
