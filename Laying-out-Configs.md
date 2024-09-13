@@ -24,6 +24,7 @@ Fzzy Config makes organizing and partitioning your config settings easy. Create 
 Similar settings should be grouped into configs together. A common user expectation is that configs are grouped by in-game 'elements'.
 * One config per registry type: Items config, Blocks config, Enchantments config, etc.
 * One config per major gameplay element: Crafting config, Loot config, Client settings, etc.
+* Take advantage of class-wide annotations for a particular config like [`@WithPerms`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withperms-)/[`@WithCustomPerms`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#withcustomperms-) (in this case, lock some settings in a config that requires particular permissions)
 
 Like single config layouts, items within a config class should be organized in a meaningful manner.
 
@@ -31,6 +32,8 @@ Like single config layouts, items within a config class should be organized in a
 
 ## 2. Sub-Config Organization
 Large configs benefit from being broken up into parts, if separate config classes aren't suitable. Fzzy Config supports sub-configs in two primary ways. Both methods involve the creation of separate classes that are instantiated inside and called from the parent config.
+
+If you use a common subclass for creation of repeating sub-elements, either method may benefit from using the [`@Translation`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#translation-) annotation, which will let you define common lang for all instances of the sub-config. 
 
 ### Sections
 Subconfig classes can be extended from [`ConfigSection`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.config/-config-section). Subconfigs made this way will open a new, separate config screen of their own on top of the parent config screen.
