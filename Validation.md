@@ -237,7 +237,9 @@ public Ingredient validatedIngredientIngredient = validatedIngredientItem.toIngr
 ## Object [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Arbitrary POJO/POKO (plain ol' objects) can be validated. Fzzy Config will automatically wrap any object that implements `Walkable`, or you can construct validation manually with `ValidatedAny`. The validation constructs a "mini-config" around the object; any validation or applicable fields included within the object will be validated just like a proper config. [[Annotations]] relevant to configs like `@IgnoreVisibility` work for these objects also.
 
-See examples of ValidatedAny at [Laying out Configs](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#objects)
+**IMPORTANT NOTE:** An object used in this way should have an empty constructor (doesn't have to be the only constructor, one of them should be empty). It's not _strictly_ necessary, but it will help avoid niche issues that might pop up when displaying the object in-game.
+
+See examples of `ValidatedAny` at [Laying out Configs](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#objects)
 
 ## Choices [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Create non-enum sets of choices (sets of integers, strings, and so on). Lists and sets can be automatically converted to choices with their `toChoices()` method. `ValidatedChoice` is validation of the type the choices are, so the `get()` and `apply()` methods will return the current choice in the relevant type, and take a new choice in that type as well.
