@@ -44,7 +44,7 @@ repositories {
 
 dependencies {
     val tomlktVersion: String by project
-    modLocalRuntimeOnly("net.peanuuutz.tomlkt:tomlkt-jvm:$tomlktVersion")
+    modLocalRuntime("net.peanuuutz.tomlkt:tomlkt-jvm:$tomlktVersion")
 }
 ```
 ``` groovy
@@ -54,6 +54,6 @@ repositories {
 }
 
 dependencies {
-    modLocalRuntimeOnly "net.peanuuutz.tomlkt:tomlkt-jvm:${project.tomlktVersion}"
+    modLocalRuntime "net.peanuuutz.tomlkt:tomlkt-jvm:${project.tomlktVersion}"
 }
 ```
