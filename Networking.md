@@ -7,6 +7,10 @@ Register a networking interaction **on both server and client (in common initial
 * `ConfigApi.network().registerS2C` - clientbound packets originated on the server and handled on a client
 * `ConfigApi.network().registerC2S` - serverbound packets originated on a client and handled by the server
 
+(For java users)
+* `ConfigApi.INSTANCE.network().registerS2C`
+* `ConfigApi.INSTANCE.network().registerC2S`
+
 For bidirectional transactions, regster each direction separately.
 
 The handler parameter uses a custom Context wrapper that will have the lowest common denominator of methods between Fabric and Forge for that version. If some context you are used to is missing, blame the other loader.
@@ -65,8 +69,9 @@ public class MyCustomPayload implements CustomPayload {
 ....
 
 // registration of the payload for a server to client channel
-// note that ClientPacketReceiver wouldn't have any client-only code in it. It's a go-between that would insulate the client code to another class during classloading
-ConfigApi.network().registerS2C(MyCustomPayload.TYPE, MyCustomPayload.CODEC, ClientPacketReceiver::handleMyCustomPayload);
+// note that ClientPacketReceiver wouldn't have any client-only code in it. It's a go-between that would insulate the client code to another class during 
+// note the INSTANCE, required for java calls in this case
+ConfigApi.INSTANCE.network().registerS2C(MyCustomPayload.TYPE, MyCustomPayload.CODEC, ClientPacketReceiver::handleMyCustomPayload);
 
 ....
 
@@ -82,9 +87,10 @@ class ClientPacketReceiver {
 ....
 
 // example method for sending a payload to be received by the registered handler.
+// note the INSTANCE, required for java calls in this case
 public void myPayloadSender(ServerPlayerEntity player, Object data1, Object data2) {
-    if (ConfigApi.network().canSend(MyCustomPayload.TYPE.id, player) {
-        ConfigApi.network().send(new MyCustomPayload(data1, data2), player);
+    if (ConfigApi.INSTANCE.network().canSend(MyCustomPayload.TYPE.id, player) {
+        ConfigApi.INSTANCE.network().send(new MyCustomPayload(data1, data2), player);
     }
 }
 
