@@ -21,7 +21,7 @@ With your layout in mind, create some config classes and fill them with the sett
     2. check out [[Validation]] for more powerful setting configuration and choice-restriction options.
 
 _\* If you use the `IgnoreVisibility` annotation, you can set the visibility less than public (private, protected, etc)._
-``` kotlin
+```kotlin
 // kotlin
 internal class MyConfig: Config(Identifier.of(MOD_ID, "my_config")) {
 
@@ -48,7 +48,7 @@ internal class MyConfig: Config(Identifier.of(MOD_ID, "my_config")) {
 
 **NOTE: For Kotlin users, configs cannot be `object`, as they need to be instanced. You can have a separate Config object used internally throughout the mod that references a `val` instance of the config class implementation**
 
-``` java
+```java
 // java
 public class MyConfig extends Config {
 
@@ -66,7 +66,7 @@ public class MyConfig extends Config {
 
     public static class MySection extends ConfigSection { // a Config Section. Self-serializable. Of course it doesn't have to be defined inside of it's parent class, but it may be convenient
         public MySection() {
-            super()
+            super();
         }
 
         public ValidatedBoolean sectionBoolean = ValidatedBoolean(true); //booleans can have defined validation, but it's not really necessary
@@ -87,7 +87,7 @@ Configs are accessed via an `INSTANCE` pattern. Access in this manner, with the 
     2. `CLIENT` - Will only have GUI functionality, no syncing to/from servers.
     3. `SERVER` - No GUI, only auto-syncing between servers and clients (Not Recommended, the only way to edit these configs is directly the .toml).
 
-``` kotlin
+```kotlin
 // kotlin
 object Configs {
     //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
@@ -104,7 +104,7 @@ object Configs {
 }
 ```
 
-``` java
+```java
 // java
 class Configs {
     //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
@@ -154,14 +154,14 @@ You've got a shiny, polished up config! How do you use it? There are two basic a
 1. Simply call the fields as you normally would.
 2. `ValidatedField` instances are suppliers. Simply add `.get()` to the end.
 
-``` kotlin 
+```kotlin 
 // kotlin
 val myConfigDouble = Configs.myConfig.bareDouble //plain fields are just plain fields. access them like normal!
 
 val myConfigSectionValidated = Configs.myConfig.mySection.sectionBoolean.get() //defined validation wraps your values in a Supplier. 
 ```
 
-``` java
+```java
 // java 
 double myConfigDouble = Configs.myConfig.bareDouble; //plain fields are just plain fields. access them like normal!
 

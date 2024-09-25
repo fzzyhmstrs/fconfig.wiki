@@ -13,10 +13,13 @@ Below is a (potentially non-exhaustive) list of types that Fzzy Config has valid
 * [Mathematical Expression](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#math-expression-)
 * [Color](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#color-)
 * [Identifier](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#identifier-)
+  * [Registry Objects](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#registry-objects-)
 * [TagKey](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#tagkey-)
 * [Ingredient](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#ingredient-)
 * [Arbitrary Objects](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#object-)
 * [Choices of Non-Enum types](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#choices-)
+* [Mapping](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#mapping-)
+* [Codecs](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#codecs-)
 
 ## Validation Concepts
 
@@ -48,13 +51,13 @@ All primitive number types have validation tools. Validation:
 
 ### ValidatedNumber
 Number validation can be defined by using one of the six subclasses of `ValidatedNumber`. By default the allowable min and max will be the entire range of the type (Integer.MIN_VALUE to Integer.MAX_VALUE, for example)
-``` kotlin
+```kotlin
 //kotlin
 var mySimpleFloat = 0.5f // this value is backed by automatic validation, with no max or min bound
 var myValidatedFloat = ValidatedFloat(0.5f, 1f, 0f) // default value, max value, min value
 ```
 
-``` java
+```java
 //java
 public float myValidatedFloat = 0.5f; // this value is backed by automatic validation, with no max or min bound
 public ValidatedFloat myValidatedFloat = new ValidatedFloat(0.5f,1f,0f); // default value, max value, min value
@@ -62,39 +65,39 @@ public ValidatedFloat myValidatedFloat = new ValidatedFloat(0.5f,1f,0f); // defa
 
 ### Annotations
 Validated Numbers each have their own partnered Annotation you can use to annotate an otherwise plain field with.
-``` kotlin
+```kotlin
 // kotlin
 @ValidatedFloat.Restrict(0f, 1f) // the previously unbounded simple float now has automatic validation with bounds between 0 and 1.
 var myValidatedFloat = 0.5f
 ```
 
-``` java
+```java
 // java
 @ValidatedFloat.Restrict(min = 0f, max = 1f) // the previously unbounded simple float now has automatic validation with bounds between 0 and 1.
-public float myValidatedFloat = 0.5f
+public float myValidatedFloat = 0.5f;
 ```
 
 ### Shorthands
 Fzzy Config has shorthand contructors for validated numbers. These are generally used to provide Validators for other validation constructors, like Lists or Maps, where you need a ValidatedNumber but may not have any need for restriction.
-``` kotlin
+```kotlin
 // kotlin
 var myValidatedFloat = ValidatedFloat()
 ```
 
-``` java
+```java
 //java
 public ValidatedFloat myValidatedFloat = new ValidatedFloat();
 ```
 
 ## Booleans [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Booleans are very simple things. In general, you never need to define validation for booleans except when needed for use in other validation.
-``` kotlin
+```kotlin
 // kotlin
 var mySimpleBoolean = true // this will work fine.
 var myValidatedBoolean = ValidatedBoolean() // typically not needed; ValidatedBoolean might be used if you are making a ValidatedMap<String, Boolean>.
 ```
 
-``` java
+```java
 //java
 public boolean mySimpleBoolean = true; // this will work fine.
 public ValidatedBoolean myValidatedBoolean = new ValidatedBoolean(); // typically not needed; ValidatedBoolean might be used if you are making a ValidatedMap<String, Boolean>.
@@ -109,13 +112,13 @@ Fzzy Config has validation tools for lists, maps, and sets. Each of these constr
 
 ### Validation Conversion
 Any `ValidatedField` can be converted into a list or set implementation with it as backing validation using the `toList()` and `toSet()` methods, respectively. In addition, collections can be converted to [ValidatedChoice](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#choices) using their `toChoices()` method
-``` kotlin
+```kotlin
 //kotlin
 //wraps the vararg valued provided with a blank validated field (identifiers in this case). validation with actual bounds and logic can of course be used too
 var listFromField = ValidatedIdentifier().toList(Identifier.of("stick"), Identifier.of("blaze_rod"))
 ```
 
-``` java
+```java
 //java
 //wraps the vararg valued provided with a blank validated field (identifiers in this case). validation with actual bounds and logic can of course be used too
 public ValidatedList<Identifier> listFromField = new ValidatedIdentifier().toList(Identifier.of("stick"), Identifier.of("blaze_rod"));
@@ -123,13 +126,13 @@ public ValidatedList<Identifier> listFromField = new ValidatedIdentifier().toLis
 
 ### Static Initializers
 ValidatedList and Set have a series of static methods that can be used to initialize a variety of collections of given common types, much in the same vein as the java `List.of()` or kotlin `listOf()`.
-``` kotlin
+```kotlin
 // kotlin
 var validatedIntList = ValidatedList.ofInt(1,2,5,10)
 var validatedIntSet = ValidatedSet.ofInt(1,2,5,10)
 ```
 
-``` java
+```java
 // java
 public ValidatedList<Integer> validatedIntList = ValidatedList.ofInt(1,2,5,10);
 public ValidatedSet<Integer> validatedIntSet = ValidatedSet.ofInt(1,2,5,10);
@@ -137,7 +140,7 @@ public ValidatedSet<Integer> validatedIntSet = ValidatedSet.ofInt(1,2,5,10);
 
 ## Enums [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Any enum included in a Config is automatically validated, but much like booleans making ValidatedEnums may be useful for constructing other valdiation types.
-``` kotlin
+```kotlin
 // kotlin
 enum class MyEnum {
     A,
@@ -150,7 +153,7 @@ var validatedEnum = ValidatedEnum(MyEnum.A, ValidatedEnum.WidgetType.CYCLING) //
 var validatedEnumExtension = MyEnum.A.validated() // kotlin extension function for validating an enum automatically
 ```
 
-``` java
+```java
 // java
 public enum MyEnum {
     A,
@@ -181,16 +184,22 @@ For more details, check out the related documentation:
 * [Validated Identifier](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.validation.minecraft/-validated-identifier/index.html)
 * [Allowable Identifiers](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.util/-allowable-identifiers/index.html)
 
+## Registry Objects [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
+`ValidatedRegistryType` provides a simple way to create validation for registered object types, as long as the registry is defaulted. This lets your config directly provide the relevant objects instead of having to later map them from identifiers yourself.
+
+
+
 ## TagKey [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 FzzyConfig can automatically validate TagKeys from any registry. Validated Tags also provide suggestions to the user.
-``` kotlin
+
+```kotlin
 // kotlin
 // Validated tags accept a predicate that can be used to filter a tag further. This example will allow any vanilla minecraft tag.
-var validatedTag = ValidatedTagKey(ItemTags.AXES, {id -> id.namespace == "minecraft" })
+var validatedTag = ValidatedTagKey(ItemTags.AXES) { id: Identifier -> id.namespace == "minecraft" }
 var shortHandTag = ItemTags.AXES.validated() // kotlin extension function for quick validation
 ```
 
-``` java
+```java
 // java
 // Validated tags accept a predicate that can be used to filter a tag further. This example allows any tag except `minecraft:burnable_logs`
 public ValidatedTagKey<Item> validatedTag = ValidatedTagKey(ItemTags.AXES, id -> id != Identifier.of("burnable_logs"));
@@ -201,7 +210,7 @@ Minecraft ingredients can be validated, with restrictions placed on the three wa
 
 ### Creation
 ValidatedIngredients are constructed from one of three constructors based on the type of ingredient desired as default
-``` kotlin
+```kotlin
 // kotlin
 // A validated Ingredient for a single item
 var validatedIngredientItem = ValidatedIngredient(Identifier.of("oak_log"))
@@ -216,7 +225,7 @@ var validatedIngredientTag = ValidatedIngredient(ItemTags.LOGS_THAT_BURN)
 var validatedIngredientIngredient: Ingredient = validatedIngredientItem.toIngredient()
 ```
 
-``` java
+```java
 //java
 // A validated Ingredient for a single item
 public ValidatedIngredient validatedIngredientItem = new ValidatedIngredient(Identifier.of("oak_log"));
@@ -243,12 +252,12 @@ See examples of `ValidatedAny` at [Laying out Configs](https://github.com/fzzyhm
 
 ## Choices [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 Create non-enum sets of choices (sets of integers, strings, and so on). Lists and sets can be automatically converted to choices with their `toChoices()` method. `ValidatedChoice` is validation of the type the choices are, so the `get()` and `apply()` methods will return the current choice in the relevant type, and take a new choice in that type as well.
-``` kotlin
+```kotlin
 // kotlin
 // Defines a set of weights the user can choose from. Note the use of ValidatedSets toChoices()
 var validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(ValidatedChoice.WidgetType.CYCLING) //Validated choice has optional GUI and translation controls too.
 ```
-``` java
+```java
 // java
 // Defines a set of weights the user can choose from. Note the use of ValidatedSets toChoices()
 public ValidatedChoice<Integer> validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(ValidatedChoice.WidgetType.CYCLING); //Validated choice has optional GUI and translation controls too.
@@ -260,7 +269,7 @@ The type and values of choices provided may not be automatically [`Translatable`
 Using the weights example from above, we can build out some translations and descriptions for the weight options.
 
 Depending on the translation and descriptions provided, the choices might display like `"Ultra Rare", "Very Rare", "Rare", "Uncommon", "Common"` instead of `1, 2, 5, 10, 20`, with hovered tooltips that explain what each rarity value means (chance an item will appear, for example)
-``` kotlin
+```kotlin
 // kotlin
 // now we build out a translation and description provider. 
 var validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(
@@ -269,7 +278,7 @@ var validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(
     ValidatedChoice.translate()   //see the documentation for details on the key format.
 )
 ```
-``` java
+```java
 // java
 // Defines a set of weights the user can choose from. Note the use of ValidatedSets toChoices()
 public ValidatedChoice<Integer> validatedWeightChoices = ValidateSet.ofInt(1, 2, 5, 10, 20).toChoices(
@@ -277,4 +286,34 @@ public ValidatedChoice<Integer> validatedWeightChoices = ValidateSet.ofInt(1, 2,
     ValidatedChoice.translate(),  //ValidatedChoice has a helper method that produces an automatic translated text based on a pre-defined key format.
     ValidatedChoice.translate()   //see the documentation for details on the key format.
 ); 
+```
+
+## Mapping [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
+As of Fzzy Config 0.5.0, Validation can be mapped to any other convertible type, much like Minecraft's Codecs. The validation will be stored as if it were the underlying mapped-from type, enforce limitations using the underlying type, the in-game widgets will be based on the underlying validation, and so on.
+
+### Example: Character
+Fzzy Config doesn't have built in validation for Characters. With mapping, we can easily build our own.
+
+NOTE: The in-game widget for this will still be based on an int, so will be a slider or a number entry box. This example is illustrative only, as in this case a dedicated validation with a character selection box would probably be better.
+```kotlin
+//kotlin
+
+//Starting with a ValidatedInt, which characters map easily to, we define validation that bounds the int to the valid character range
+//Then using map, we map the int to and from a Char, just like Codec mapping.
+//This provides a ValidatedField<Char>, so calling get() will provide a character!
+var validatedCharacter = ValidatedInt(0, Char.MAX_VALUE, Char.MIN_VALUE).map(
+    { i: Int -> i.toChar() },
+    { c: Char -> c.code }
+)
+```
+```java
+//kotlin
+
+//Starting with a ValidatedInt, which characters map easily to, we define validation that bounds the int to the valid character range
+//Then using map, we map the int to and from a Char, just like Codec mapping.
+//This provides a ValidatedField<Char>, so calling get() will provide a character!
+ValidatedField<Character> validatedCharacter = new ValidatedInt(0, Character.MAX_VALUE, Character.MIN_VALUE).map(
+    i -> (char)i,
+    c -> Character.getNumericValue(c)
+);
 ```

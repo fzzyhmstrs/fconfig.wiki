@@ -13,7 +13,7 @@ The majority of config libraries work with Plain Ol' Java (Kotlin) Objects. If y
 To prepare your config class for use with Fzzy Config, you will need to implement `Config`. This defines registration information as well as provides the config with various helper methods.
 
 An example conversion from Cloth/Auto Config:
-``` kotlin
+```kotlin
 // kotlin
 
 // before
@@ -24,7 +24,7 @@ class GeneralConfig: ConfigData { ... }
 class GeneralConfig: Config(Identifier.of(MODID, "general") { ... }
 ```
 
-``` java
+```java
 // java
 
 // before
@@ -33,8 +33,8 @@ public class GeneralConfig implements ConfigData { ... }
 
 // after
 public class GeneralConfig implements Config { 
-    public GeneralConfig(){
-        super(Identifier.of(MODID, "general");
+    public GeneralConfig() {
+        super(Identifier.of(MODID, "general"));
     }
 }
 ```
@@ -49,19 +49,19 @@ For more in-depth discussion of laying out a config and an overview of more adva
 Fzzy Config has an inline registration system that works with an INSTANCE pattern. Configs are registered and loaded in one method call, allowing for config instantiation to be lock-step with registering it and deserializing its info from file.
 
 For example:
-``` kotlin
+```kotlin
 // kotlin
 //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
 var myConfig = ConfigApi.registerAndLoadConfig(::MyConfig)
 ```
-``` java
+```java
 // java
 //instance of your config loaded from file and automatically registered to the SyncedConfigRegistry and ClientConfigRegistry using the getId() method
 public static MyConfig myConfig = ConfigApi.registerAndLoadConfig(MyConfig::new);
 ```
 
 Fzzy Config won't "deserialize in place", as it needs access to instances of the config class. Loading and storing a config managed this way is easy with a Config/Impl pair or an INSTANCE pattern.
-``` kotlin
+```kotlin
 // kotlin
 
 /* Config/Impl pair */
@@ -84,7 +84,7 @@ class MyConfig: Config(Identifier.of(MODID, "my_config")) {
     ...
 }
 ```
-``` java
+```java
 // java
 
 /* Configs/Impl pair */

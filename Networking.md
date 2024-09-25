@@ -22,7 +22,7 @@ To send a payload, simply use `ConfigApi.network().canSend` and `ConfigApi.Netwo
 * The player parameter determines which direction the sending will send. If the player instance is a `ServerPlayerEntity`, it will check/send for an S2C/clientbound direction. For a null player or a `ClientPlayerEntity`, it will send C2S/serverbound.
 
 ## Example
-``` kotlin
+```kotlin
 // kotlin
 
 // the custom payload class. Includes its ID and Codec. In practice the data won't be "Any"; just for illustration.
@@ -51,13 +51,12 @@ object ClientPacketReceiver {
 
 // example method for sending a payload to be received by the registered handler.
 fun myPayloadSender(player: ServerPlayerEntity, data1: Any, data2: Any) {
-    if (ConfigApi.network().canSend(MyCustomPayload.TYPE.id, player) {
+    if (ConfigApi.network().canSend(MyCustomPayload.TYPE.id, player)) {
         ConfigApi.network().send(MyCustomPayload(data1, data2), player)
     }
 }
-
 ```
-``` java
+```java
 // java
 
 // the custom payload class. Includes its ID and Codec. In practice the data won't be "Object"; just for illustration.
@@ -89,10 +88,8 @@ class ClientPacketReceiver {
 // example method for sending a payload to be received by the registered handler.
 // note the INSTANCE, required for java calls in this case
 public void myPayloadSender(ServerPlayerEntity player, Object data1, Object data2) {
-    if (ConfigApi.INSTANCE.network().canSend(MyCustomPayload.TYPE.id, player) {
+    if (ConfigApi.INSTANCE.network().canSend(MyCustomPayload.TYPE.id, player)) {
         ConfigApi.INSTANCE.network().send(new MyCustomPayload(data1, data2), player);
     }
 }
-
 ```
-

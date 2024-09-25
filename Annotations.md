@@ -20,20 +20,20 @@ Augment the functionality of your configs with these annotations. The currently 
 
 ## ClientModifiable [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@ClientModifiable` is for use on **synced** settings. It marks that any user, regardless of permission or operator status, can edit the setting and push updates to the server and other clients. **Use this annotation with caution!**
-``` kotlin
+```kotlin
 // kotlin
 @ClientModifiable
 var myUnImportantSetting = false
 ```
-``` java
+```java
 // java
 @ClientModifiable
-public boolean myUnImportantSetting = false
+public boolean myUnImportantSetting = false;
 ```
 
 ## WithPerms [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@WithPerms` sets a special permission requirement for a setting. All configs have a overall required permission level, this individually modifies the perms of one setting. The overall perms can also be changed for a config. By default they are permission level 2 (gamemaster).
-``` kotlin
+```kotlin
 // kotlin
 // changing the permission levels of an entire config
 class MyConfig: Config(Identifier.of("my_id")) {
@@ -47,7 +47,7 @@ class MyConfig: Config(Identifier.of("my_id")) {
     ...
 }
 ```
-``` java
+```java
 // java
 // changing the permission levels of an entire config
 public class MyConfig extends Config {
@@ -70,7 +70,7 @@ Introduced as of 0.4.0.
 These two annotations work together as a pair to define permissions for a config based on LuckPerms/Forge Config API "node" style permissions. Permissions attached to a specific setting will take precedence over ones defined for the entire class.
 1. `@WithCustomPerms` - Use this like `@WithPerms` to define permissions for a setting or class. Define all of the node strings that are permissible; generally speaking only the lowest level of a "chain" of nodes would be needed, admin wouldn't need to be called out if it inherits everything from mod, and mod is permissible in the annotation. Optionally a vanilla permission level can be provided as a fallback (in case LuckPerms isn't present, for example).
 2. `@AdminLevel` - In case of an access violation (a cheater, hacks, etc), this annotation defines who should be alerted to the issue; using the example from above, only admins might be included in this annotation, not mods. If not provided, Fzzy Config will fallback to anyone with vanilla admin access or higher (permission level >= 3)
-``` kotlin
+```kotlin
 // kotlin
 @AdminAccess(["permissions_example.admin"], 3) // defines the permission nodes that are alerted of an access violation; falls back to vanilla admin or higher
 class MyConfig: Config(Identifier.of("my_id")) {
@@ -80,13 +80,13 @@ class MyConfig: Config(Identifier.of("my_id")) {
     ...
 }
 ```
-``` java
+```java
 // java
-@AdminAccess(perms = ["permissions_example.admin"], fallback = 3) // defines the permission nodes that are alerted of an access violation; falls back to vanilla admin or higher
+@AdminAccess(perms = {"permissions_example.admin"}, fallback = 3) // defines the permission nodes that are alerted of an access violation; falls back to vanilla admin or higher
 public class MyConfig extends Config {
     //constructor goes here
     ...
-    @WithCustomPerms(perms = ["permissions_example.moderator", "permissions_example.temporary_admin"], fallback = 3) // permission nodes that have access to this setting (along with any inheriting nodes). Falls back to anyone with vanilla admin access or higher.
+    @WithCustomPerms(perms = {"permissions_example.moderator", "permissions_example.temporary_admin"}, fallback = 3) // permission nodes that have access to this setting (along with any inheriting nodes). Falls back to anyone with vanilla admin access or higher.
     public int mySpecialField = 2;
     ...
 }
@@ -94,25 +94,25 @@ public class MyConfig extends Config {
 
 ## NonSync [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@NonSync` excludes a field from server-client synchronization, and by extension removes and permission requirements (as the setting can't affect the server anyways). This is primarily useful for client-only settings. Before using this annotation, consider if you can have an entire client-sided config separate from any synced configs. See [New Configs - Config Registration](https://github.com/fzzyhmstrs/fconfig/wiki/New-Configs#3-config-registration) for details.
-``` kotlin
+```kotlin
 // java
 @NonSync
 var myNonSyncedField = 5
 ```
-``` java
+```java
 // java
 @NonSync
-public int myNonSyncedField = 5
+public int myNonSyncedField = 5;
 ```
 
 ## Version [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#config-annotations)
 `@Version` marks a config class with a version integer. This can be used for simple record-keeping, of course, or used to handle potentially breaking updates in a meaningful manner. The version is marked at the top of the .toml file (0 by default) and the serialized version is compared against an annotated version integer, if any. If a mismatch is detected, the configs `update()` method is called for mismatch handling.
-``` kotlin
+```kotlin
 // kotlin
 @Version(1)
-class MyConfig: Config(Identifier("my_id")){
+class MyConfig: Config(Identifier("my_id")) {
     ...
-    override fun update(deserializedVersion: Int){
+    override fun update(deserializedVersion: Int) {
         if (deserializedVersion < 1) {
             //do stuff to fix potential issues.
         }
@@ -120,14 +120,14 @@ class MyConfig: Config(Identifier("my_id")){
     ...
 }
 ```
-``` java
+```java
 // java
 @Version(version = 1)
-public class MyConfig extends Config{
+public class MyConfig extends Config {
     //constructor goes here
     ...
     @Override
-    public void update(int deserializedVersion){
+    public void update(int deserializedVersion) {
         if (deserializedVersion < 1) {
             //do stuff to fix potential issues.
         }
@@ -140,12 +140,12 @@ public class MyConfig extends Config{
 Deprecated as of 0.4.0. Use `@RequiresAction` instead ([see below](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#requiresaction))
 
 `@RequiresRestart` indicates that a marked field (or every field within a marked class) will need the client and/or server restarted in order for changes to take effect. If the user makes a change that requires a restart, they will be prompted in the chat menu, and a server log message will be printed. If a client joins to a server and the client finds that there are `@RequiresRestart` fields that don't match to the servers incoming config synchronization, they will be disconnected and prompted to either restart or go back to the main menu.
-``` kotlin
+```kotlin
 // kotlin
 @RequiresRestart
 var myItemDurability = 250 // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
 ```
-``` java
+```java
 // java
 @RequiresRestart
 public int myItemDurability = 250; // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
@@ -166,7 +166,7 @@ The available actions, from highest to lowest priority
 4. `RELOAD_DATA`: Prompts the user that datapacks need to be reloaded.
 5. `RELOAD_RESOURCES`: Prompts the user that resource packs need to be reloaded.
 
-``` kotlin
+```kotlin
 // kotlin
 @RequiresAction(Action.RESTART)
 var myItemDurability = 250 // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
@@ -174,7 +174,7 @@ var myItemDurability = 250 // something like item durability would require a res
 @RequiresAction(Action.RELOAD_RESOURCES)
 var guiTheme = Identifier.of(MOD_ID, "default_theme") // some sort of reloadable theme selector, that needs to reload resources to apply the new theme.
 ```
-``` java
+```java
 // java
 @RequiresAction(action = Action.RESTART)
 public int myItemDurability = 250; // something like item durability would require a restart, as durabilities are immutable once an item is instantiated.
@@ -194,14 +194,14 @@ Supported file types:
 * `.jsonc`
 
 The below examples will read an old file `./minecraft/config/example/config.json` and attempt to scrape as much relevant data from it as possible by converting it to TOML first and then using that converted file as input to the deserializer.
-``` kotlin
+```kotlin
 // kotlin
 @ConvertFrom("config.json", "example")
 class ConfigImpl: Config(Identifier.of("example", "config")) {
     //config stuff go here
 }
 ```
-``` java
+```java
 // java
 @ConvertFrom(fileName = "config.json", folder = "example")
 public class ConfigImpl extends Config {
@@ -216,7 +216,7 @@ public class ConfigImpl extends Config {
 `@IgnoreVisiblity` tells the serializer that it should not ignore non-public fields. It will attempt to access widen private, protected, etc. fields and properties while performing de/serialization. This is useful if you want to make a config in a typical Java style, with private fields that have getters and setters as needed.
 
 NOTE: this can also be used on a `ConfigSection`, or a class wrapped by a `ValidatedAny`, to enable the class type to be less-than-public.
-``` kotlin
+```kotlin
 // kotlin
 @IgnoreVisibility
 class ConfigImpl: Config(Identifier.of("example", "config")) {
@@ -231,7 +231,7 @@ class ConfigImpl: Config(Identifier.of("example", "config")) {
     private var mySecretBit = ValidatedAny(SecretBit())
 }
 ```
-``` java
+```java
 // java
 @IgnoreVisibility
 public class ConfigImpl extends Config {
@@ -259,7 +259,7 @@ This annotation is very useful for "repeating units" of config. A `ValidatedAny`
 - `prefix`: Set the prefix of your lang key. The field name of the field(s) or property(s) will be appended to this prefix. `my.prefix.[fieldName]` and `my.prefix.[fieldName].desc`
 - `negate`: Use this to turn off class-wide Translation for a specific setting that needs the default translation mechanisms.
 
-``` kotlin
+```kotlin
 // kotlin
 @Translation("example.prefix") //every setting within this class, for every instance of the class, will use this lang prefix
 class RepeatingUnit(): Walkable {
@@ -281,14 +281,14 @@ class RepeatingUnit(): Walkable {
 "my_mod.my_config.unitName.thing2": "Custom Per-Instance Name"
 "example.prefix.thing3": "Thing 3 Name"
 ```
-``` java
+```java
 // java
 @Translation(prefix = "example.prefix") //every setting within this class, for every instance of the class, will use this lang prefix
 class RepeatingUnit implements Walkable {
     
     public RepeatingUnit(){}
 
-    public RepeatingUnit(thing1: Int, thing2: Float, thing3: TagKey<Item>) {
+    public RepeatingUnit(int thing1, float thing2, TagKey<Item> thing3) {
         this.thing1 = thing1;
         this.thing2 = thing2;
         this.thing3.validateAndSet(thing3);

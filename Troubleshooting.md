@@ -16,7 +16,7 @@ modProperties={fzzy_config="mod_id"}
 
 ## Arbitrary Object Settings Null
 If you use `ValidatedAny` to wrap your object, you don't need to do anything further, but if you just add a "plain" object instance to your config, that object needs to implement `Walkable`
-``` kotlin
+```kotlin
 // kotlin
 var myObject = ValidatedAny(MyObject())
 class MyObject{ ... } //can be a plain object
@@ -24,7 +24,7 @@ class MyObject{ ... } //can be a plain object
 var myObject2 = MyObject2()
 class MyObject2: Walkable{ ... } //implements walkable
 ```
-``` java
+```java
 // java
 public MyObject myObject = new ValidatedAny(new MyObject());
 public class MyObject{ ... } //can be a plain object
@@ -42,8 +42,8 @@ Since FzzyConfig is written in kotlin, there are certain incompatibilities you m
 **As of 0.4.3, there is a maven! If you haven't updated to using the maven, check out the homepage for the new repository and dependency paths**
 
 ~~Currently~~ Prior to 0.4.3, Fzzy Config isn't on a "true" Maven, so the full maven.pom isn't available. As such, transitive dependencies aren't available. This causes issues when you try to `runClient`.
-``` kotlin
-\\build.gradle.kts
+```kotlin
+//build.gradle.kts
 repositories {
     mavenCentral()
 }
@@ -53,8 +53,8 @@ dependencies {
     modLocalRuntime("net.peanuuutz.tomlkt:tomlkt-jvm:$tomlktVersion")
 }
 ```
-``` groovy
-\\build.gradle
+```groovy
+//build.gradle
 repositories {
     mavenCentral()
 }

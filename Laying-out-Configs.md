@@ -40,7 +40,7 @@ Subconfig classes can be extended from [`ConfigSection`](https://fzzyhmstrs.gith
 * _Sections are recommended for large sections of a parent config that belong together, where separating them into individual configs completely might be laborious._
 * _For example, if you have an `ItemsConfig`, you may have a `Swords` section, an `Axes` section, and so on._
 
-``` kotlin
+```kotlin
 // kotlin
 class ItemsConfig: Config(Identifier.of(MOD_ID, "items_config")) {
 
@@ -68,7 +68,7 @@ class ItemsConfig: Config(Identifier.of(MOD_ID, "items_config")) {
 }
 ```
 
-``` java
+```java
 // java
 public class ItemsConfig extends Config {
 
@@ -78,8 +78,8 @@ public class ItemsConfig extends Config {
 
     //settings that apply to all items can go in the parent class
 
-    public boolean overallItemSetting = true
-    public integer overallItemWeight = 10
+    public boolean overallItemSetting = true;
+    public integer overallItemWeight = 10;
 
     // category-specific settings can go into sections
 
@@ -94,7 +94,7 @@ public class ItemsConfig extends Config {
     }
 
     public TridentsSection tridents = new TridentsSection(); // axe settings are stored here
-    class TridentsSection extends ConfigSection { // a Config Section. Self-serializable, and will add a "layer" to the GUI.
+    public static class TridentsSection extends ConfigSection { // a Config Section. Self-serializable, and will add a "layer" to the GUI.
         /* Trident-specific settings go here */
     }
 }
@@ -105,7 +105,7 @@ public class ItemsConfig extends Config {
 * _Objects are recommended where you need small, repeating blocks of particular settings that the user may want to copy and paste between settings_
 * _For example, if you have an `EntityConfig, you may have an object per entity that defines common settings like health, damage, movement speed, and so on._
 
-``` kotlin
+```kotlin
 // kotlin
 class BoisConfig: Config(Identifier.of(MOD_ID, "bois_config")) {
 
@@ -134,18 +134,18 @@ class BoisConfig: Config(Identifier.of(MOD_ID, "bois_config")) {
 }
 ```
 
-``` java
+```java
 // java
 public class BoisConfig extends Config {
 
-    public BoisConfig(){
+    public BoisConfig() {
         super(Identifier.of(MOD_ID, "bois_config"));
     }
 
     // If there are common clusters of settings you want to use in many places, such as mob stats,
     // you can use ValidatedAny to implement arrangements of settings from one common source
     // the empty constructor is needed for serialization
-    class BoiStats implements Walkable { //this doesn't have to implement Walkable, but it enables automatic validation
+    public class BoiStats implements Walkable { //this doesn't have to implement Walkable, but it enables automatic validation
 
         public BoiStats() {
             this(20.0,5.0,0.3);

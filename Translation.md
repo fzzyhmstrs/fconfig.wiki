@@ -29,7 +29,7 @@ If not provided with fallbacks, Fzzy Config will do it's best to provide stand-i
 * If a field is annotated with `@Comment` or `@TomlComment`, it will be used as the tooltip description if no translation is found
 
 ## Example
-``` kotlin
+```kotlin
 //fields and sections have lang keys based on their "location" in the Config class graph.
 //Lang key composition is as follows
 //1. the namespace of the config id: (my_mod)
@@ -52,7 +52,7 @@ Enums can implement a special sub-interface of Translatable, [EnumTranslatable](
 
 ### Prefix
 The primary method to override in EnumTranslatable is `prefix()`. Per the documentation, enum translations are in the form `<prefix>.CONSTANT` and `<prefix>.CONSTANT.desc`.
-``` kotlin
+```kotlin
 // kotlin
 
 // this enum will have a translation key like "fzzy_config.test_enum.ALPHA" etc.
@@ -69,7 +69,7 @@ enum class TestEnum: EnumTranslatable {
 }
 ```
 
-``` java
+```java
 //java
 
 // this enum will have a translation key like "my_mod.test_enum.ALPHA" etc.

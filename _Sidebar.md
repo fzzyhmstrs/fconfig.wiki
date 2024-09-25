@@ -10,6 +10,8 @@
 * [[Annotations]]
 * [[Translation]]
 * [[Validation]]
+* [[Actions]]
+* [[Events]]
 
 ### Features
 * [[Colors]]

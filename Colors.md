@@ -7,7 +7,7 @@ Fzzy Config provides several utilities for creating and validating colors. Color
 The core of a color setting. It validates instances of `ColorHolder`, which support ARGB colors.
 
 ### Creating
-``` kotlin
+```kotlin
 // kotlin
 
 //example validated color. defined with standard integer RGBA color components [0-225]
@@ -28,7 +28,7 @@ var validatedColorString = "D6FF00AA".validatedColor(true)
 
 ```
 
-``` java
+```java
 // java
 
 //example validated color. defined with standard integer RGBA color components [0-225]
@@ -48,7 +48,7 @@ public ValidatedColor validatedColorColor = new ValidatedColor(new Color(1f,0.5f
 
 ### using
 Validated Colors can supply colors as components, a color integer, or a hex string.
-``` kotlin
+```kotlin
 // kotlin
 var myColor = ValidatedColor(255, 128, 0, 255)
 val colorRed = myColor.r() //255
@@ -56,12 +56,12 @@ val colorInt = myColor.toInt() //16744448
 val colorHex = myColor.hexString() //"FF8000"
 ```
 
-``` java
+```java
 // java
 public ValidatedColor myColor = new ValidatedColor(255, 128, 0, 255);
-int colorRed = myColor.r() //255
-int colorInt = myColor.toInt() //16744448
-String colorHex = myColor.hexString() //"FF8000"
+int colorRed = myColor.r(); //255
+int colorInt = myColor.toInt(); //16744448
+String colorHex = myColor.hexString(); //"FF8000"
 ```
 
 ## ColorHolder
@@ -77,7 +77,7 @@ Get the holder via `ValidatedColor.get()`
 `MutableColor` supports updating of colors via RGB, HSL, or hex string.
 
 To update a `ValidatedColor` internally, the following process can be followed. Generally the color will be updated externally via GUI or the .toml file.
-``` kotlin
+```kotlin
 // kotlin
 var myColor = ValidatedColor(255, 128, 0, 255)
 ...
@@ -86,7 +86,7 @@ val mutable = holder.mutable() //create a MutableColor instance
 mutable.updateRGB(0, 128, 255) //mutate!
 myColor.accept(mutable.createHolder()) //ValidatedFields are consumers of their held type. consume a new holder created from the mutable.
 ```
-``` java
+```java
 // java
 ValidatedColor myColor = new ValidatedColor(255, 128, 0, 255);
 ...
