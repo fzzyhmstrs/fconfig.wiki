@@ -5,8 +5,8 @@ Translation in Fzzy Config is driven by the [Translatable](https://fzzyhmstrs.gi
 
 ### Translatable
 Translation in most places in Fzzy Config is a matched pair of keys:
-* Translation: `my_config.my_section.myField`
-* Description: `my_config.my_section.myField.desc`
+* Translation: `my_mod.my_config.my_section.myField`
+* Description: `my_mod.my_config.my_section.myField.desc`
 
 The following pieces and parts automatically support these pairs:
 * [[Validation]] (including automatic validation of "plain" values)
