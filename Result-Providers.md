@@ -1,4 +1,5 @@
 ### _Result Providers are an experimental API as of 0.5.3_
+_Stable release target is 0.6.0_
 
 The Result Provider system is a framework for retrieving values from a config without directly interacting with that config in-code.
 
