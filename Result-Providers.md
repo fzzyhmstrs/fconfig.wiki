@@ -158,7 +158,7 @@ It might also be a good idea to include the looting multiplier. _(And an even be
 class MyConfig : Config(Identifier.of("my_mod", "my_config")) {
     
     @ValidatedFloat.Restrict(0f, 1f)
-    var progressionDropChance = 0.25f
+    var progressionDropChance = 0.025f
 
     @ValidatedFloat.Restrict(0f, 1f)
     var progressionLootingMultiplier = 0.01f
@@ -173,7 +173,7 @@ public class MyConfig extends Config {
     }
 
 	@ValidatedFloat.Restrict(min = 0f, max = 1f)
-    float progressionDropChance = 0.25f;
+    float progressionDropChance = 0.025f;
 
 	@ValidatedFloat.Restrict(min = 0f, max = 1f)
     float progressionLootingMultiplier = 0.01f;
