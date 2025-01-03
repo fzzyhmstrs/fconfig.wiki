@@ -18,6 +18,7 @@ Below is a (potentially non-exhaustive) list of types that Fzzy Config has valid
 * [Ingredient](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#ingredient-)
 * [Arbitrary Objects](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#object-)
 * [Choices of Non-Enum types](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#choices-)
+* [Pairs of Values](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#pairs-)
 * [Mapping](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#mapping-)
 * [Codecs](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#codecs-)
 
@@ -314,6 +315,55 @@ public ValidatedChoice<Integer> validatedWeightChoices = ValidateSet.ofInt(1, 2,
 ); 
 ```
 
+## Pairs [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
+Validation can be joined into pairs, which are then stored as one `ValidatedPair.Tuple`. This allows you to present two Validations as one "setting", that the user understands are part of the same "unit" of functionality. For example:
+* A allowable range with a max and min. Join these together to create one Range setting that has both the max and min selectors side by side.
+* A on-off switch and then a Object/`ValidatedAny` setting with a condition on the on-off switch being on, allowing you to have a "confirmation gate" where the user first has to enable the fancy/dangerous/special settings before they can interact with them.
+
+Other features:
+* Pairs can have custom labels added to better illustrate what each half of the pair is accomplishing. "Min" and "Max" for the above range example, perhaps.
+* Pair elements can also be stacked on top of each other. See the constructor method below using `ValidatedPair.LayoutStyle.STACKED`.
+
+```kotlin
+//kotlin
+
+//Validated field has a mapping method 'pairWith' that automatically applies the default values of each half into the Pairs default value
+val pair1 = ValidatedInt(1, 10, 0).pairWith(ValidatedInt(10, 20, 10))
+
+//you can still do it the other way if you want. This also lets you stack the two settings on top of each other if desired.
+val pair1Long = ValidatedPair(ValidatedPair.Tuple(1, 10), ValidatedInt(1, 10, 0), ValidatedInt(10, 20, 10), ValidatedPair.LayoutStyle.STACKED)
+
+//if both halves are the same validation type, there is a shorthand static method. You can define the default tuple and layout style optionally.
+val pairSame = ValidatedPair.of(ValidatedInt(1))
+
+//Add labels with the withLabels extension function
+val pairSameLabeled = ValidatedPair.of(ValidatedInt(1)).withLabels(LeftText, RightText)
+
+//Pairs store their value in a nested class `Tuple`. To retrieve your setting you would do something like
+val pairMin: Int = pair1.get().left
+val pairMax: Int = pair1.get().right
+```
+
+```java
+//java
+
+//Validated field has a mapping method 'pairWith' that automatically applies the default values of each half into the Pairs default value
+public ValidatedPair<Int, Int> pair1 = (new ValidatedInt(1, 10, 0)).pairWith(new ValidatedInt(10, 20, 10));
+
+//you can still do it the other way if you want. This also lets you stack the two settings on top of each other if desired.
+public ValidatedPair<Int, Int> pair1Long = new ValidatedPair(new ValidatedPair.Tuple(1, 10), new ValidatedInt(1, 10, 0), new ValidatedInt(10, 20, 10), ValidatedPair.LayoutStyle.STACKED);
+
+//if both halves are the same validation type, there is a shorthand static method. You can define the default tuple and layout style optionally.
+public ValidatedPair<Int, Int> pairSame = ValidatedPair.of(new ValidatedInt(1));
+
+//if both halves are the same validation type, there is a shorthand static method. You can define the default tuple and layout style optionally.
+public ValidatedPair<Int, Int> pairSameLabeled = ValidatedPair.withLabels(ValidatedPair.of(new ValidatedInt(1)), LeftText, RightText);
+
+//Pairs store their value in a nested class `Tuple`. To retrieve your setting you would do something like
+int pairMin = pair1.get().left;
+int pairMax = pair1.get().right;
+```
+
 ## Mapping [⤴](https://github.com/fzzyhmstrs/fconfig/wiki/Validation#validation-options)
 As of Fzzy Config 0.5.0, Validation can be mapped to any other convertible type, much like Minecraft's Codecs. The validation will be stored as if it were the underlying mapped-from type, enforce limitations using the underlying type, the in-game widgets will be based on the underlying validation, and so on.
 
@@ -333,7 +383,7 @@ var validatedCharacter = ValidatedInt(0, Char.MAX_VALUE, Char.MIN_VALUE).map(
 )
 ```
 ```java
-//kotlin
+//java
 
 //Starting with a ValidatedInt, which characters map easily to, we define validation that bounds the int to the valid character range
 //Then using map, we map the int to and from a Char, just like Codec mapping.
