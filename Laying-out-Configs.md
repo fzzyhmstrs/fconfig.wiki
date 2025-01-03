@@ -30,10 +30,15 @@ Like single config layouts, items within a config class should be organized in a
 
 ![TwoPlusConfig](https://github.com/fzzyhmstrs/fconfig/assets/72876796/77592618-735b-4078-acf3-de576126ac69)
 
-## 2. Sub-Config Organization
-Large configs benefit from being broken up into parts, if separate config classes aren't suitable. Fzzy Config supports sub-configs in two primary ways. Both methods involve the creation of separate classes that are instantiated inside and called from the parent config.
+## 2. Organization
+Large configs benefit from being broken up into parts, if separate config classes aren't suitable. Fzzy Config supports organization in three primary ways for two main purposes, sub-configuration and layout flow. Two of these methods also act as _anchors_ ([See below](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#anchors)).
+| Strategy | UI Style | Repeatable | Anchor |
+|----------|----------|------------|--------|
+| [Sections](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#sections) | Opens new screen | Yes | Yes|
+| [Objects](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#objects) | Opens popup | Yes | No |
+| [Groups](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#groups) | Collapsible inline grouping | No | Yes |
 
-If you use a common subclass for creation of repeating sub-elements, either method may benefit from using the [`@Translation`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#translation-) annotation, which will let you define common lang for all instances of the sub-config. 
+If you use a common subclass for creation of repeating sub-elements, consider using the [`@Translation`](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#translation-) annotation, which will let you define common lang for all instances of the repeating element. 
 
 ### Sections
 Subconfig classes can be extended from [`ConfigSection`](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.config/-config-section). Subconfigs made this way will open a new, separate config screen of their own on top of the parent config screen.
@@ -174,3 +179,55 @@ public class BoisConfig extends Config {
     public BoiStats plainBoi = new BoiStats();
 }
 ```
+
+### Groups
+Added as of Fzzy Config 0.6.0. Groups are inline organization elements that don't _structurally* change the config internally in any way. They are only used for visual organization of information in a config settings list, and as an anchor for quick navigation.
+
+Groups are great when further breaking down of sub-configs is tedious to manage in-code, or when simplicity of config layout is desired without sacrificing organization. For example, say you have a Main config and a Client config. You may want to leave the structure this simple internally without needing to worry about calling into specific sub-sections. Groups can still help organize those configs for the player. In the client config there may be a section for GUI element placement, another for sounds and volumes, another for particle effects. The user will be presented with three inline groups of settings that they can collapse out of the way if needed, and can still fast-navigate to with the Go To menu.
+
+Important group concepts
+* Groups work like a stack; you push onto the stack by defining a `ConfigGroup` inline with where you want it to start
+* Groups really work like a stack; to close a group, "Pop" it by annotating the last element you want in that group with `ConfigGroup.Pop`
+* Groups nest; if you define multiple groups before popping any of them, you will get a nested sub-group.
+* Pop for each push; not doing so will lead to undefined behavior. You can pop multiple groups on one setting, both/all groups will end with that multi-popped field.
+
+```kotlin
+//kotlin
+var group1 = ConfigGroup("test_group") //"Pushes" a new group. Any settings added below this point will be included into the group until it is popped.
+
+var groupSetting1 = TODO()
+var groupSetting2 = TODO()
+var groupSetting3 = TODO()
+@ConfigGroup.Pop //pop the group to close it. Settings below this point won't be part of "test_group"
+var groupSettingN = TODO()
+
+var notInGroupSetting = TODO()
+```
+
+```java
+//java
+public ConfigGroup group1 = new ConfigGroup("test_group"); //"Pushes" a new group. Any settings added below this point will be included into the group until it is popped.
+
+public Object groupSetting1 = TODO();
+public Object groupSetting2 = TODO();
+public Object groupSetting3 = TODO();
+@ConfigGroup.Pop //pop the group to close it. Settings below this point won't be part of "test_group"
+public Object groupSettingN = TODO();
+
+public Object notInGroupSetting = TODO();
+```
+
+## 3. Anchors
+Anchors are a concept introduced in Fzzy Config 0.6.0. Much like anchors in webpages, anchors are "points of interest" that you can fast-navigate to from within the config GUI. Back in [Organization](https://github.com/fzzyhmstrs/fconfig/wiki/Laying-out-Configs#organization), two of three anchors were introduced. The third is of course configs themselves.
+* Configs
+* Config Sections
+* Groups
+
+As noted above, `ValidatedAny` Objects are *not* anchors.
+
+If your config is laid out with more than one anchor, a `Go To...` menu will be available in the bottom left (or by pressing Ctrl + E). Clicking on any item in the resulting popup will "fast travel" the user to the screen and/or place in the screen where the anchor resides.
+
+### Customizing anchors
+Configs, sections, and groups all provide mechanisms for customizing anchors. Note in the example image below that all configs, sections, and groups use a predefined icon. You can customize this icon, as well as other things like the label. See the documentation for the specific element you are working on for information on editing the anchor info.
+
+![image-2](https://github.com/user-attachments/assets/b01f92fb-52ed-480b-bcbb-58133de5fd02)
