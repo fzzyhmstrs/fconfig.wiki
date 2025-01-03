@@ -4,16 +4,24 @@ Almost everything related to Fzzy Config is automatically translatable or otherw
 Translation in Fzzy Config is driven by the [Translatable](https://fzzyhmstrs.github.io/fconfig/-fzzy%20-config/me.fzzyhmstrs.fzzy_config.util/-translatable/index.html) interface or the [@Translation](https://github.com/fzzyhmstrs/fconfig/wiki/Annotations#translation-) annotation.
 
 ### Translatable
-Translation in most places in Fzzy Config is a matched pair of keys:
-* Translation: `my_mod.my_config.my_section.myField`
-* Description: `my_mod.my_config.my_section.myField.desc`
+Translation in most places in Fzzy Config is a matched triad of keys:
+* Translation: `my_mod.my_config.my_section.myField` (Name of the element)
+* Description: `my_mod.my_config.my_section.myField.desc` (tooltip of the element)
+* Prefix: `my_mod.my_config.my_section.myField.prefix` (Inline introduction of the element, typically presented above it in a GUI, hence the name. This is particularly useful above sections, groups, and other organizational elements to briefly explain what the user will find within)
 
-The following pieces and parts automatically support these pairs:
+The following pieces and parts automatically support these:
 * [[Validation]] (including automatic validation of "plain" values)
-* Config classes
-* Config sections
+* Config Classes
+* Config Sections
+* Config Actions
+* Config Groups
 
-So almost every piece of your config will automatically support translation and tooltips! If there is something in your config that isn't getting captured, simply implement `Translatable` on that escapee.
+So almost every piece of your config will automatically support translation, tooltips, and inline descriptions! If there is something in your config that isn't getting captured, simply implement `Translatable` on that escapee.
+
+Some notes regarding translations in practice:
+* Prefixes often won't be rendered in popups or other situations outside of the normal config GUI.
+* Both prefixes and descriptions will be narrated, prefix and then description.
+* If you prefix a config, the prefix text will both appear in the config landing page (if applicable) and at the top of the config settings list as a "header".
 
 ### @Translation
 If you want to override the default translation key system, or provide a translation and description for something without implementing Translatable, you can use the `@Translation` annotation. This annotation provides a prefix that the annotated field name is appended to. See the annotations article for details.
@@ -25,7 +33,7 @@ If not provided with fallbacks, Fzzy Config will do it's best to provide stand-i
 * Fields will use the Capitalized and split-by-word version of the field name: `myValidatedField` to `My Validated Field`
 * Sections will similarly fall back to the field the section is stored in.
 * Configs will fall back to their simple Class name split by words: `ItemsConfig` to `Items Config`
-* Descriptions are blank by default, to prevent meaningless tooltips
+* Descriptions and Prefixes are blank by default, to prevent meaningless tooltips
 * If a field is annotated with `@Comment` or `@TomlComment`, it will be used as the tooltip description if no translation is found
 
 ## Example
@@ -41,6 +49,7 @@ val fieldLang = """
   "_comment1": "the lang for an example 'fieldName' setting in a config inside section 'subSection'",
   "my_mod.my_config.subSection.fieldName": "Very Important Setting",
   "my_mod.my_config.subSection.fieldName.desc": "This very important setting is used in this very important way."
+  "my_mod.my_config.subSection.fieldName.prefix": "Here is some introductory information about this very important setting that you can see in the GUI above the setting itself."
 }
 """
 ```
@@ -51,7 +60,7 @@ Enums can implement a special sub-interface of Translatable, [EnumTranslatable](
 **NOTE: this translates the enum constants themselves. The field holding the enum gets its own translation following the rules above**
 
 ### Prefix
-The primary method to override in EnumTranslatable is `prefix()`. Per the documentation, enum translations are in the form `<prefix>.CONSTANT` and `<prefix>.CONSTANT.desc`.
+The primary method to override in EnumTranslatable is `prefix()`. Per the documentation, enum translations are in the form `<prefix>.CONSTANT`, `<prefix>.CONSTANT.desc`, `<prefix>.CONSTANT.prefix`.
 ```kotlin
 // kotlin
 
