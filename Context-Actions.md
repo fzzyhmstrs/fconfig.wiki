@@ -22,14 +22,31 @@ Enter `ContextType`. A ContextType is two things (unless it isn't, see below), a
 
 Any system can interact with ContextTypes in a unified manner. Be it keybind inputs from the keyboard, input codes from screen methods, or otherwise. Either mouse or keyboard input can be handled.
 
+#### Example
+
+## Under Construction 🏗️
+
 ### Now What?
 Now that we have a universal input-capture system, what do we do with it? We handle the input of course! But before we get into that, we have to talk about layers *pause for Shrek onion joke*. The context type system can detect more than one relevant input for a given user input scenario. If the user pressed `Ctrl + Shift + Z`, we might have a `Ctrl + Shift + Z` and plain `Z` type returning as relevant. How do we layout a handling system that can take this into account while providing inputs everywhere that needs them? We take a layered, event-like approach that passes information back and forth between layers
-| Layer | Purpose | Direction |
-| ----- | ------- | --------- |
-| Game Engine | Handling in-game keybinds| Downstream ⬇️ |
-|Screen| Screen-wide context ||
-|List| List actions, page up/down etc. ||
-| List Element | Individual element actions, clear, copy, etc. ||
-| Element Child | specialized actions | Upstream ⬆️ |
+
+| Layer         | Purpose                                       | Direction     |
+|---------------|-----------------------------------------------|---------------|
+| Game Engine   | Handling in-game keybinds                     | Downstream ⬇️ |
+| Screen        | Screen-wide context                           |               |
+| List          | List actions, page up/down etc.               |               |
+| List Element  | Individual element actions, clear, copy, etc. |               |
+| Element Child | specialized actions                           | Upstream ⬆️   |
+
+### The `ContextHandler`
+Handling a received context input starts at the "head" of the applicable game layers and proceeds **downstream**. For a screen input, that would be at the screen layer. If the screen has a valid need for the passed type, it should handle it and pass back execution there. If it doesn't, pass handling to its child(ren). Rinse and repeat.
+
+You end up with a downstream cascade, passing handling down as needed or returning back on success
+
+| Layer         | Not Handled             | Handled        |
+|---------------|-------------------------|----------------|
+| Screen        | Pass to List ⬇️         | Return true ↗️ |
+| List          | Pass to List Element ⬇️ | Return true ↗️ |
+| List Element  | Pass to Child ⬇️        | Return true ↗️ |
+| Element Child | Return false ↗️         | Return true ↗️ |
 
 ## Under Construction 🏗️
