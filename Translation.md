@@ -9,6 +9,10 @@ Translation in most places in Fzzy Config is a matched triad of keys:
 * Description: `my_mod.my_config.my_section.myField.desc` (tooltip of the element)
 * Prefix: `my_mod.my_config.my_section.myField.prefix` (Inline introduction of the element, typically presented above it in a GUI, hence the name. This is particularly useful above sections, groups, and other organizational elements to briefly explain what the user will find within)
 
+The below image showcases all three translations in action. The Prefix is the text at the top, the title is on the left, and the description is shown in the tooltip.
+![image](https://github.com/user-attachments/assets/ac7f8fa4-17e2-4d7e-b9df-fbac178b97dd)
+
+
 The following pieces and parts automatically support these:
 * [[Validation]] (including automatic validation of "plain" values)
 * Config Classes
