@@ -38,6 +38,8 @@ Now that we have a universal input-capture system, what do we do with it? We han
 | Element Child | specialized actions                           | Upstream ⬆️   |
 
 ### The `ContextHandler`
+The `ContextHandler` interface is designed to do just that, handle a passed context type. Any piece of your interaction puzzle that needs to manage inputs should implement this interface. 
+
 Handling a received context input starts at the "head" of the applicable game layers and proceeds **downstream**. For a screen input, that would be at the screen layer. If the screen has a valid need for the passed type, it should handle it and pass back execution there. If it doesn't, pass handling to its child(ren). Rinse and repeat.
 
 You end up with a downstream cascade, passing handling down as needed or returning back on success
