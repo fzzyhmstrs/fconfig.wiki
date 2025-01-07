@@ -23,11 +23,40 @@ Enter `ContextType`. A ContextType is two things (unless it isn't, see below), a
 Any system can interact with ContextTypes in a unified manner. Be it keybind inputs from the keyboard, input codes from screen methods, or otherwise. Either mouse or keyboard input can be handled.
 
 #### Example
+```kotlin
+//kotlin
 
-## Under Construction 🏗️
+//FC comes with a range of pre-defined common context types
+ContextType.SAVE
+ContextType.FIND
+ContextType.COPY
+ContextType.CONTEXT_KEYBOARD
+//and so on. These can be used in handling without re-defining them. You should only redefine a type if you need the same input structure for a completely different user action result.
+
+//new context types can be defined with the create method
+val NEW = ContextType.create("new_file", ContextInput.KEYBOARD) { inputCode: Int, ctrl: Boolean, shift: Boolean, alt: Boolean ->
+    inputCode == GLFW.GLFW_KEY_N && ctrl && !shift && !alt
+}
+```
+
+```java
+//java
+
+//FC comes with a range of pre-defined common context types
+ContextType.SAVE
+ContextType.FIND
+ContextType.COPY
+ContextType.CONTEXT_KEYBOARD
+//and so on. These can be used in handling without re-defining them. You should only redefine a type if you need the same input structure for a completely different user action result.
+
+//new context types can be defined with the create method
+ContextType NEW = ContextType.create("new_file", ContextInput.KEYBOARD,  (int inputCode, boolean ctrl, boolean shift, boolean alt) -> {
+    inputCode == GLFW.GLFW_KEY_N && ctrl && !shift && !alt
+});
+```
 
 ### Now What?
-Now that we have a universal input-capture system, what do we do with it? We handle the input of course! But before we get into that, we have to talk about layers *pause for Shrek onion joke*. The context type system can detect more than one relevant input for a given user input scenario. If the user pressed `Ctrl + Shift + Z`, we might have a `Ctrl + Shift + Z` and plain `Z` type returning as relevant. How do we layout a handling system that can take this into account while providing inputs everywhere that needs them? We take a layered, event-like approach that passes information back and forth between layers
+Now that we have a universal input-capture system, what do we do with it? We handle the input of course! But before we get into that, we have to talk about layers *pause for Shrek onion joke*. The context type system can detect more than one relevant input for a given user input scenario. If the user pressed `Ctrl + Shift + Z`, we might have a `Ctrl + Shift + Z` and plain `Z` type returning as relevant. This is handled with a layered, event-like approach that passes information back and forth between layers
 
 | Layer         | Purpose                                       | Direction     |
 |---------------|-----------------------------------------------|---------------|
@@ -51,4 +80,70 @@ You end up with a downstream cascade, passing handling down as needed or returni
 | List Element  | Pass to Child ⬇️        | Return true ↗️ |
 | Element Child | Return false ↗️         | Return true ↗️ |
 
+#### Example
+```kotlin
+//kotlin
+class Parent: ContextHandler {
+
+    private val child = Child()
+
+    //this handling prioritizes the parents actions over the childs, it can be refactored to care about the child first of course
+    override fun handleContext(contextType: ContextType, position: Position): Boolean {
+        return when(contextType) {
+            ContextType.A -> handleContextA(position) //some parent-wide action
+            ContextType.B -> handleContextB(position) //another parent-wide action
+            else -> child.handleContext(contextType, position) //no applicable parent-wide handling, we move to the child
+        }
+    }
+}
+
+class Child: ContextHandler {
+
+    //child handles whatever it needs, and then since it's the furthest downstream layer, returns false if it can't handle the input, per the flow diagram above.
+    override fun handleContext(contextType: ContextType, position: Position): Boolean {
+
+        //we can scope in the passed position to be relevant to this childs working position
+        val newPosition = position.copy(x = this.x, y = this.y, width = this.width, height = this.height)
+
+        //handle relevant context types, otherwise terminate the chain with failure since this is the last layer
+        return when(contextType) {
+            ContextType.C -> handleContextC(newPosition) //some child-specific action
+            ContextType.D -> handleContextD(newPosition) //another another child-specific action
+            else -> false // no further downstream layers, so we return a failure from here
+        }
+    }
+}
+```
+
+### The Context Action
+The class that names the whole system, `ContextAction`. Context Actions are not strictly necessary in the grand scheme of a Context Action system, but provide two key benefits for use:
+* Provide a structured means of creating context callbacks for later use in a context handler. If you want to see an example of this in FC, you can explore how the `ConfigEntry` class handles context.
+* Are used in context menus (right click menus), particularly with the `ContextProvider` framework (see below).
+
+Outside of these two circumstances, it is generally valid to handle context "manually" inline with where the context handler is.
+
+`ValidatedField` is the best example of building context handling using actions, paired with 'ConfigEntry' as the final consumer of the building.
+
+```kotlin
+//kotlin
+
+//ValidatedField has a method contextActionBuilder which is used to build a context map. You can see the default implementation in ValidatedField itself to get a gist of the process, and in ValidatedList to see an example of layering actions.
+override fun contextActionBuilder(context: EntryCreator.CreatorContext): MutableMap<String, MutableMap<ContextType, ContextAction.Builder>> {
+    val map: MutableMap<ContextType, ContextAction.Builder> = mutableMapOf()
+    val action = ContextAction.Builder("my.action.translation.key".translate()) {
+            //code upon action being fired goes here
+            true } //return true/false based on handling result
+            .icon(MY_CUSTOM_CONTEXT_ICON) //a small icon can be passed here; it will appear in the context menu to the left of the action name.
+            .active { /* predicate for when the action can be performed */ }
+
+    map[MY_CONTEXT_TYPE] = action //add our action into a map using a ContextType as a key
+    val map2 = super.contextActionBuilder(context) //getting the builder map from the base builder method
+    map2[ContextResultBuilder.ENTRY].computeIfAbsent(key) { mutableMapOf() }.putAll(map) //apply the new action to the previously built ENTRY section, if any.
+}
+```
+
+### Context Providers
+The `ContextProvider` interface helps tie everything discussed above together. While the `ContextHandler` works downstream, ContextProvider works upstream, passing context information back up the chain for consumption by a further upstream handler. This achieves two major goals
+* Providing a mechanism for a ContextHandler to request context actions from children without them needing to themselves be handlers.
+* Building a structure for presenting context in a context menu (right click menu)
 ## Under Construction 🏗️
