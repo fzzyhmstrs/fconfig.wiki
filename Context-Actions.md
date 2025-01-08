@@ -1,5 +1,5 @@
 As of 0.6.0, there is a robust Context Handling system built into Fzzy Config. This system
-* Captures key inputs with a custom Keybind system
+* Captures key inputs with a custom keybind-like system
 * Acts on inputs across "layered" context handling systems
 * Opens actions in a right click menu where and when applicable
 
@@ -143,7 +143,67 @@ override fun contextActionBuilder(context: EntryCreator.CreatorContext): Mutable
 ```
 
 ### Context Providers
-The `ContextProvider` interface helps tie everything discussed above together. While the `ContextHandler` works downstream, ContextProvider works upstream, passing context information back up the chain for consumption by a further upstream handler. This achieves two major goals
-* Providing a mechanism for a ContextHandler to request context actions from children without them needing to themselves be handlers.
-* Building a structure for presenting context in a context menu (right click menu)
+The `ContextProvider` interface helps tie everything discussed above together. While the `ContextHandler` works downstream, ContextProvider works upstream, passing context information back up the chain for consumption by a further upstream handler. This achieves two major goals:
+* Providing a mechanism for a context handler to request context actions from children without them needing to themselves be handlers.
+* Building a structure for a context menu (right click menu)
+
+Considering the context handler flow diagram above, we can see how a handler and provider could work together:
+
+| Layer         | Downstream             | Upstream        |
+|---------------|-------------------------|----------------|
+| Screen        | Pass to List ⬇️         | Return true ↗️ |
+| List          | **Request context for menu** ⬇️ | Use builder to open context menu<br><br>Return true ↗️ |
+| List Element  | Pass ContextBuilder ⬇️        | Append own actions<br><br>Builder ready for parent layer ⬆️ |
+| Element Child | Add actions to builder ➡️         | Builder ready for parent layer ⬆️ |
+
+Using the same context handling example from above, we'll add in a provider system
+
+```kotlin
+//kotlin
+class Parent: ContextHandler, ContextProvider {
+
+    private val child = Child()
+
+    //this handling prioritizes the parents actions over the childs, it can be refactored to care about the child first of course
+    override fun handleContext(contextType: ContextType, position: Position): Boolean {
+        return when (contextType) {
+            ContextType.A -> handleContextA(position) //some parent-wide action
+            ContextType.B -> handleContextB(position) //another parent-wide action
+            else -> { //handle other inputs with provided context actions
+                val position = Position(/* Position information */) //create a position context for this element
+                val contextBuilder = ContextProvider.empty(position) //create an empty context builder to pass downstream
+                provideContext(contextBuilder) //build into the empty context
+                when (contextType) { //act on the provided input type with the built actions
+                    ContextType.CONTEXT_KEYBOARD, ContextType.CONTEXT_MOUSE -> { //context menu input (right click, Shift-F10, menu button)
+                        openContextMenuPopup(contextBuilder) //open a context menu
+                        true //return true, context handled
+                    }
+                    else -> { //some other so-far unhandled input
+                        for (m in contextBuilder.apply()) { //build the context builder and iterate over the added entry groups
+                            //if a matching input key is found in one of the groups, return its action application
+                            return m[contextType]?.action?.apply(contextBuilder.position()) ?: continue
+                        }
+                        false //no applicable handling found, return final context handling failure
+                    }
+                }
+            }
+        }
+    }
+
+    // pass the request downstream first, build onto that last. This puts the most scoped-in contexts at the top of the context menu, and the most generalized actions at the bottom.
+    override fun provideContext(builder: ContextResultBuilder) {
+         child.provideContext(builder)
+         builder.add("parent_group", PARENT_CONTEXT_TYPE, parentContextActionBuilder)
+    }
+}
+
+class Child: ContextProvider {
+
+    // child builds in its actions as needed
+    override fun provideContext(builder: ContextResultBuilder) {
+         builder.add("child_group", CHILD_CONTEXT_TYPE_A, builderA)
+         builder.add("child_group", CHILD_CONTEXT_TYPE_B, builderB)
+    }
+}
+```
 ## Under Construction 🏗️
