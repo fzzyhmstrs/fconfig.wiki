@@ -31,6 +31,11 @@ maven {
         includeGroup("maven.modrinth")
     }
 }
+
+//for (neo)forge
+maven {
+    url = URI("https://thedarkcolour.github.io/KotlinForForge/")
+}
 ```
 ``` groovy
 // build.gradle
@@ -48,6 +53,11 @@ maven {
     content {
         includeGroup "maven.modrinth"
     }
+}
+
+//for (neo)forge
+maven {
+    url = "https://thedarkcolour.github.io/KotlinForForge/"
 }
 ```
 
