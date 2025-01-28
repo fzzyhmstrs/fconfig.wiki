@@ -18,5 +18,6 @@
 * [[Expressions]]
 * [[Networking]]
 * [[Platform Utilities]]
+  * [[Registrar System]]
 * [[Result Providers]]
 * [[Context Actions]]
